@@ -1,0 +1,424 @@
+{
+  "version": "1.2",
+  "project": "Snapplanet",
+  "lastUpdated": "2026-05-19",
+  "note": "A안 기준: 서울 BG-001~BG-021, 부산 BG-022~BG-032만 반영. 실제 폴더 파일명 기준.",
+  "backgrounds": [
+    {
+      "id": "BG-001",
+      "nameKo": "가로수길 낮",
+      "city": "서울",
+      "district": "강남",
+      "theme": "도시거리",
+      "mood": [
+        "가을",
+        "감성"
+      ],
+      "compositeLevel": "medium",
+      "image": "assets/backgrounds/seoul/BG-001 가로수길 낮.png"
+    },
+    {
+      "id": "BG-002",
+      "nameKo": "가로수길 밤",
+      "city": "서울",
+      "district": "강남",
+      "theme": "도시거리",
+      "mood": [
+        "야경",
+        "감성"
+      ],
+      "compositeLevel": "high",
+      "image": "assets/backgrounds/seoul/BG-002 가로수길 밤.png"
+    },
+    {
+      "id": "BG-003",
+      "nameKo": "가로수길 골목",
+      "city": "서울",
+      "district": "강남",
+      "theme": "골목·거리",
+      "mood": [
+        "트렌디",
+        "힙함"
+      ],
+      "compositeLevel": "medium",
+      "image": "assets/backgrounds/seoul/BG-003 가로수길 골목.png"
+    },
+    {
+      "id": "BG-004",
+      "nameKo": "경복궁 낮",
+      "city": "서울",
+      "district": "종로",
+      "theme": "전통·역사",
+      "mood": [
+        "전통",
+        "웅장"
+      ],
+      "compositeLevel": "low",
+      "image": "assets/backgrounds/seoul/BG-004 경복궁 낮.png"
+    },
+    {
+      "id": "BG-005",
+      "nameKo": "경복궁 밤",
+      "city": "서울",
+      "district": "종로",
+      "theme": "전통·역사",
+      "mood": [
+        "야경",
+        "시네마틱"
+      ],
+      "compositeLevel": "low",
+      "image": "assets/backgrounds/seoul/BG-005 경복궁 밤.png"
+    },
+    {
+      "id": "BG-006",
+      "nameKo": "남대문",
+      "city": "서울",
+      "district": "중구",
+      "theme": "랜드마크",
+      "mood": [
+        "전통",
+        "상징"
+      ],
+      "compositeLevel": "medium",
+      "image": "assets/backgrounds/seoul/BG-006 남대문.png"
+    },
+    {
+      "id": "BG-007",
+      "nameKo": "남대문시장",
+      "city": "서울",
+      "district": "중구",
+      "theme": "전통시장",
+      "mood": [
+        "활기",
+        "로컬"
+      ],
+      "compositeLevel": "medium",
+      "image": "assets/backgrounds/seoul/BG-007 남대문시장.png"
+    },
+    {
+      "id": "BG-008",
+      "nameKo": "동대문 야경",
+      "city": "서울",
+      "district": "중구",
+      "theme": "쇼핑거리",
+      "mood": [
+        "야경",
+        "화려함"
+      ],
+      "compositeLevel": "medium",
+      "image": "assets/backgrounds/seoul/BG-008 동대문 야경.png"
+    },
+    {
+      "id": "BG-009",
+      "nameKo": "롯데월드 실내",
+      "city": "서울",
+      "district": "송파",
+      "theme": "테마파크",
+      "mood": [
+        "환상적",
+        "가족형"
+      ],
+      "compositeLevel": "medium",
+      "image": "assets/backgrounds/seoul/BG-009 롯데월드 실내.png"
+    },
+    {
+      "id": "BG-010",
+      "nameKo": "롯데월드 야경",
+      "city": "서울",
+      "district": "송파",
+      "theme": "테마파크",
+      "mood": [
+        "야경",
+        "판타지"
+      ],
+      "compositeLevel": "medium",
+      "image": "assets/backgrounds/seoul/BG-010 롯데월드 야경.png"
+    },
+    {
+      "id": "BG-011",
+      "nameKo": "롯데월드 전경",
+      "city": "서울",
+      "district": "송파",
+      "theme": "랜드마크",
+      "mood": [
+        "도심",
+        "화려함"
+      ],
+      "compositeLevel": "low",
+      "image": "assets/backgrounds/seoul/BG-011 롯데월드 전경.png"
+    },
+    {
+      "id": "BG-012",
+      "nameKo": "명동 쇼핑거리 1",
+      "city": "서울",
+      "district": "중구",
+      "theme": "쇼핑거리",
+      "mood": [
+        "활기",
+        "관광"
+      ],
+      "compositeLevel": "medium",
+      "image": "assets/backgrounds/seoul/BG-012 명동 쇼핑거리 1.jpg"
+    },
+    {
+      "id": "BG-013",
+      "nameKo": "명동 쇼핑거리 2",
+      "city": "서울",
+      "district": "중구",
+      "theme": "쇼핑거리",
+      "mood": [
+        "K-쇼핑",
+        "활기"
+      ],
+      "compositeLevel": "medium",
+      "image": "assets/backgrounds/seoul/BG-013 명동 쇼핑거리 2.jpg"
+    },
+    {
+      "id": "BG-014",
+      "nameKo": "명동 쇼핑거리 3",
+      "city": "서울",
+      "district": "중구",
+      "theme": "쇼핑거리",
+      "mood": [
+        "도심",
+        "활기"
+      ],
+      "compositeLevel": "medium",
+      "image": "assets/backgrounds/seoul/BG-014 명동 쇼핑거리 3.jpg"
+    },
+    {
+      "id": "BG-015",
+      "nameKo": "명동 롯데백화점 야경",
+      "city": "서울",
+      "district": "중구",
+      "theme": "랜드마크",
+      "mood": [
+        "야경",
+        "럭셔리"
+      ],
+      "compositeLevel": "medium",
+      "image": "assets/backgrounds/seoul/BG-015 명동 롯데백화점 야경.jpg"
+    },
+    {
+      "id": "BG-016",
+      "nameKo": "서울타워 노을 전경",
+      "city": "서울",
+      "district": "용산",
+      "theme": "랜드마크",
+      "mood": [
+        "노을",
+        "감성"
+      ],
+      "compositeLevel": "low",
+      "image": "assets/backgrounds/seoul/BG-016 서울타워 노을 전경.png"
+    },
+    {
+      "id": "BG-017",
+      "nameKo": "서울타워 야경 1",
+      "city": "서울",
+      "district": "용산",
+      "theme": "랜드마크",
+      "mood": [
+        "야경",
+        "상징"
+      ],
+      "compositeLevel": "medium",
+      "image": "assets/backgrounds/seoul/BG-017 서울타워 야경 1.png"
+    },
+    {
+      "id": "BG-018",
+      "nameKo": "서울타워 야경 2",
+      "city": "서울",
+      "district": "용산",
+      "theme": "랜드마크",
+      "mood": [
+        "야경",
+        "고요함"
+      ],
+      "compositeLevel": "medium",
+      "image": "assets/backgrounds/seoul/BG-018 서울타워 야경 2.png"
+    },
+    {
+      "id": "BG-019",
+      "nameKo": "청계천 야경 1",
+      "city": "서울",
+      "district": "종로/중구",
+      "theme": "도심수변",
+      "mood": [
+        "시네마틱",
+        "야경"
+      ],
+      "compositeLevel": "medium",
+      "image": "assets/backgrounds/seoul/BG-019 청계천 야경 1.png"
+    },
+    {
+      "id": "BG-020",
+      "nameKo": "청계천 야경 2",
+      "city": "서울",
+      "district": "종로/중구",
+      "theme": "도심수변",
+      "mood": [
+        "로맨틱",
+        "산책"
+      ],
+      "compositeLevel": "medium",
+      "image": "assets/backgrounds/seoul/BG-020 청계천 야경 2.png"
+    },
+    {
+      "id": "BG-021",
+      "nameKo": "청계천 야경 3",
+      "city": "서울",
+      "district": "종로/중구",
+      "theme": "도심수변",
+      "mood": [
+        "감성",
+        "산책"
+      ],
+      "compositeLevel": "medium",
+      "image": "assets/backgrounds/seoul/BG-021 청계천 야경 3.png"
+    },
+    {
+      "id": "BG-022",
+      "nameKo": "낙동강 하구언 일몰",
+      "city": "부산",
+      "district": "사하권",
+      "theme": "바다·일몰",
+      "mood": [
+        "감성",
+        "웅장"
+      ],
+      "compositeLevel": "medium",
+      "image": "assets/backgrounds/busan/BG-022 낙동강 하구언 일몰.jpg"
+    },
+    {
+      "id": "BG-023",
+      "nameKo": "광안대교 야경 1",
+      "city": "부산",
+      "district": "수영/해운대",
+      "theme": "랜드마크",
+      "mood": [
+        "야경",
+        "시네마틱"
+      ],
+      "compositeLevel": "low",
+      "image": "assets/backgrounds/busan/BG-023 광안대교 야경 1.jpg"
+    },
+    {
+      "id": "BG-024",
+      "nameKo": "광안대교 수영강 방향 1",
+      "city": "부산",
+      "district": "수영/해운대",
+      "theme": "랜드마크",
+      "mood": [
+        "야경",
+        "화려함"
+      ],
+      "compositeLevel": "low",
+      "image": "assets/backgrounds/busan/BG-024 광안대교 수영강 방향 1.jpg"
+    },
+    {
+      "id": "BG-025",
+      "nameKo": "광안대교 수영강 방향 1",
+      "city": "부산",
+      "district": "수영/해운대",
+      "theme": "랜드마크",
+      "mood": [
+        "야경",
+        "화려함"
+      ],
+      "compositeLevel": "low",
+      "image": "assets/backgrounds/busan/BG-025 광안대교 수영강 방향 1.jpg"
+    },
+    {
+      "id": "BG-026",
+      "nameKo": "BIFF 거리",
+      "city": "부산",
+      "district": "중구",
+      "theme": "영화·거리",
+      "mood": [
+        "K-콘텐츠",
+        "로컬"
+      ],
+      "compositeLevel": "medium",
+      "image": "assets/backgrounds/busan/BG-026 BIFF 거리.jpg"
+    },
+    {
+      "id": "BG-027",
+      "nameKo": "광복로 패션거리",
+      "city": "부산",
+      "district": "중구",
+      "theme": "쇼핑거리",
+      "mood": [
+        "활기",
+        "도심"
+      ],
+      "compositeLevel": "medium",
+      "image": "assets/backgrounds/busan/BG-027 광복로 패션거리.jpg"
+    },
+    {
+      "id": "BG-028",
+      "nameKo": "신세계 센텀시티",
+      "city": "부산",
+      "district": "해운대",
+      "theme": "랜드마크·쇼핑",
+      "mood": [
+        "세련됨",
+        "도시"
+      ],
+      "compositeLevel": "medium",
+      "image": "assets/backgrounds/busan/BG-028 신세계 센텀시티.jpg"
+    },
+    {
+      "id": "BG-029",
+      "nameKo": "부산영화촬영 스튜디오",
+      "city": "부산",
+      "district": "기장/해운대권",
+      "theme": "K-콘텐츠",
+      "mood": [
+        "영화",
+        "콘텐츠"
+      ],
+      "compositeLevel": "low",
+      "image": "assets/backgrounds/busan/BG-029 부산영화촬영 스튜디오.jpg"
+    },
+    {
+      "id": "BG-030",
+      "nameKo": "요트경기장",
+      "city": "부산",
+      "district": "해운대",
+      "theme": "해양·마리나",
+      "mood": [
+        "청량",
+        "고급감"
+      ],
+      "compositeLevel": "high",
+      "image": "assets/backgrounds/busan/BG-030 요트경기장.jpg"
+    },
+    {
+      "id": "BG-031",
+      "nameKo": "자갈치시장",
+      "city": "부산",
+      "district": "중구",
+      "theme": "전통시장",
+      "mood": [
+        "로컬",
+        "활기"
+      ],
+      "compositeLevel": "medium",
+      "image": "assets/backgrounds/busan/BG-031 자갈치시장.jpg"
+    },
+    {
+      "id": "BG-032",
+      "nameKo": "해운대해수욕장",
+      "city": "부산",
+      "district": "해운대",
+      "theme": "바다·해변",
+      "mood": [
+        "청량",
+        "관광"
+      ],
+      "compositeLevel": "high",
+      "image": "assets/backgrounds/busan/BG-032 해운대해수욕장.jpg"
+    }
+  ]
+}

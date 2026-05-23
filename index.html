@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snapplanet MVP v9.3 Depth+Fit</title>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js"></script>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --panel: #ffffff;
+      --text: #16181d;
+      --muted: #6d7280;
+      --line: #e6e8ef;
+      --brand: #6c5ce7;
+      --brand-2: #00c2ff;
+      --danger: #ff5c7a;
+      --ok: #19b47b;
+      --warn: #f5a623;
+      --shadow: 0 18px 45px rgba(20, 24, 35, .10);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 0%, rgba(108, 92, 231, .16), transparent 32%),
+        radial-gradient(circle at 80% 12%, rgba(0, 194, 255, .14), transparent 28%),
+        var(--bg);
+    }
+
+    button, input, select { font-family: inherit; }
+
+    .app {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 22px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, rgba(255,255,255,.94), rgba(255,255,255,.72));
+      border: 1px solid rgba(255,255,255,.75);
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+      padding: 34px;
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: -120px;
+      top: -120px;
+      width: 300px;
+      height: 300px;
+      background: linear-gradient(135deg, rgba(108, 92, 231, .18), rgba(0, 194, 255, .18));
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(108, 92, 231, .10);
+      color: #5142d7;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -.01em;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(32px, 4vw, 58px);
+      line-height: 1.02;
+      letter-spacing: -.055em;
+    }
+
+    .hero p {
+      margin: 16px 0 0;
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.72;
+    }
+
+    .flow-card {
+      background: #121620;
+      color: white;
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+      min-height: 100%;
+    }
+
+    .flow-title {
+      font-size: 15px;
+      color: rgba(255,255,255,.68);
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .flow-steps {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .flow-steps li {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 10px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.08);
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .num {
+      width: 34px;
+      height: 34px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      font-weight: 900;
+    }
+
+    .notice {
+      display: none;
+      margin: 0 0 22px;
+      padding: 14px 16px;
+      border: 1px solid rgba(245, 166, 35, .35);
+      background: rgba(245, 166, 35, .10);
+      color: #7b5100;
+      border-radius: 18px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .notice.show { display: block; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-head {
+      padding: 22px 22px 0;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+      letter-spacing: -.03em;
+    }
+
+    .panel-desc {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .panel-body { padding: 22px; }
+
+    .upload-box {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 190px;
+      border: 2px dashed #cfd4e6;
+      background: linear-gradient(180deg, #fbfcff, #f4f7ff);
+      border-radius: 22px;
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .upload-box:hover {
+      border-color: var(--brand);
+      transform: translateY(-1px);
+    }
+
+    .upload-box input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .upload-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      background: rgba(108, 92, 231, .10);
+      color: var(--brand);
+      font-size: 26px;
+      margin: 0 auto 12px;
+    }
+
+    .upload-box strong { display: block; font-size: 17px; }
+    .upload-box span { display: block; margin-top: 6px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+    .status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #f2f4fa;
+      color: #4e5565;
+      font-size: 13px;
+      line-height: 1.5;
+      min-height: 45px;
+    }
+
+    .status.ok { background: rgba(25, 180, 123, .10); color: #0d774f; }
+    .status.warn { background: rgba(245, 166, 35, .12); color: #7b5100; }
+    .status.danger { background: rgba(255, 92, 122, .10); color: #9d2139; }
+
+    .preview-stack {
+      display: grid;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .mini-preview {
+      border-radius: 20px;
+      background:
+        linear-gradient(45deg, #e8ebf2 25%, transparent 25%),
+        linear-gradient(-45deg, #e8ebf2 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e8ebf2 75%),
+        linear-gradient(-45deg, transparent 75%, #e8ebf2 75%);
+      background-size: 22px 22px;
+      background-position: 0 0, 0 11px, 11px -11px, -11px 0;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      min-height: 260px;
+      display: grid;
+      place-items: center;
+    }
+
+    .mini-preview canvas {
+      max-width: 100%;
+      max-height: 360px;
+      display: block;
+    }
+
+    .meta-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .meta-item {
+      background: #f7f8fc;
+      border-radius: 16px;
+      padding: 12px;
+      border: 1px solid #eef0f6;
+    }
+
+    .meta-label { color: var(--muted); font-size: 12px; margin-bottom: 5px; }
+    .meta-value { font-size: 14px; font-weight: 800; }
+
+    .work-area {
+      display: grid;
+      grid-template-rows: auto auto;
+      gap: 24px;
+    }
+
+    .background-panel .panel-body { padding-top: 18px; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      padding: 5px;
+      border-radius: 999px;
+      background: #f1f3f9;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      padding: 9px 14px;
+      border-radius: 999px;
+      color: #646b79;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 6px 18px rgba(20, 24, 35, .08);
+    }
+
+    .search {
+      min-width: 220px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 11px 14px;
+      outline: none;
+      color: var(--text);
+      background: white;
+    }
+
+    .bg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 14px;
+      max-height: 468px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .bg-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: white;
+      cursor: pointer;
+      transition: .16s ease;
+      position: relative;
+    }
+
+    .bg-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(20,24,35,.10); }
+    .bg-card.active { outline: 3px solid rgba(108, 92, 231, .38); border-color: var(--brand); }
+
+    .thumb {
+      position: relative;
+      height: 116px;
+      background: linear-gradient(135deg, rgba(108,92,231,.18), rgba(0,194,255,.18));
+      overflow: hidden;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 12px;
+      color: rgba(22,24,29,.60);
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.35;
+      font-weight: 800;
+    }
+
+    .bg-info { padding: 12px; }
+    .bg-name { font-size: 14px; font-weight: 900; line-height: 1.32; letter-spacing: -.02em; }
+    .bg-sub { margin-top: 5px; font-size: 12px; color: var(--muted); }
+
+    .result-layout {
+      display: grid;
+      grid-template-columns: minmax(360px, 1fr) 330px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .canvas-frame {
+      background: #10131b;
+      border-radius: 24px;
+      padding: 16px;
+      min-height: 560px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    #resultCanvas {
+      width: min(100%, 480px);
+      height: auto;
+      border-radius: 18px;
+      background: #202432;
+      box-shadow: 0 20px 55px rgba(0,0,0,.30);
+      display: block;
+    }
+
+    .empty-result {
+      color: rgba(255,255,255,.70);
+      text-align: center;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .controls {
+      display: grid;
+      gap: 16px;
+    }
+
+    .selected-box {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 15px;
+      background: #f8f9fd;
+    }
+
+    .selected-title { margin: 0 0 8px; font-size: 15px; font-weight: 900; }
+    .selected-text { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+    .control-group {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 15px;
+      background: #fff;
+    }
+
+    .control-row {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .control-row:last-child { margin-bottom: 0; }
+
+    .control-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .control-top output { color: var(--brand); }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--brand);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 16px;
+      padding: 14px 16px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 900;
+      transition: .16s ease;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+    .btn.primary { color: white; background: linear-gradient(135deg, var(--brand), #4c40cb); }
+    .btn.secondary { color: #2a3040; background: #eef1f8; }
+    .btn.dark { color: white; background: #151923; }
+
+    .quality-note {
+      margin-top: 12px;
+      border-radius: 18px;
+      background: rgba(108, 92, 231, .08);
+      border: 1px solid rgba(108, 92, 231, .14);
+      padding: 13px;
+      color: #4f46b8;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+
+    .missing-bg-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 92, 122, .08);
+      border: 1px solid rgba(255, 92, 122, .18);
+      color: #9d2139;
+      font-size: 12px;
+      line-height: 1.55;
+      display: none;
+    }
+
+    .missing-bg-note.show { display: block; }
+
+    .fit-badge {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      z-index: 2;
+      padding: 6px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: -.02em;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 20px rgba(0,0,0,.12);
+    }
+
+    .fit-a { background: rgba(25, 180, 123, .92); color: white; }
+    .fit-b { background: rgba(245, 166, 35, .92); color: white; }
+    .fit-c { background: rgba(255, 92, 122, .94); color: white; }
+
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: #f7f8fc;
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 800;
+      color: #4e5565;
+      white-space: nowrap;
+    }
+
+    .toggle-pill input { accent-color: var(--brand); }
+
+    .fit-guide-note {
+      margin-top: 10px;
+      padding: 12px 13px;
+      border-radius: 14px;
+      font-size: 12px;
+      line-height: 1.58;
+      display: none;
+    }
+    .fit-guide-note.show { display: block; }
+    .fit-guide-note.fit-a { background: rgba(25, 180, 123, .09); border: 1px solid rgba(25, 180, 123, .18); color: #0d774f; }
+    .fit-guide-note.fit-b { background: rgba(245, 166, 35, .10); border: 1px solid rgba(245, 166, 35, .22); color: #875200; }
+    .fit-guide-note.fit-c { background: rgba(255, 92, 122, .09); border: 1px solid rgba(255, 92, 122, .20); color: #9d2139; }
+
+    .footer-note {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+      margin-top: 18px;
+      text-align: center;
+    }
+
+    @media (max-width: 1100px) {
+      .hero, .grid, .result-layout { grid-template-columns: 1fr; }
+      .bg-grid { max-height: none; }
+      .canvas-frame { min-height: 420px; }
+    }
+
+    @media (max-width: 640px) {
+      .app { padding: 16px; }
+      .hero-card, .flow-card, .panel-body, .panel-head { padding-left: 18px; padding-right: 18px; }
+      .toolbar { align-items: stretch; }
+      .tabs, .search { width: 100%; }
+      .search { min-width: 0; }
+      .bg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .meta-box { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div class="hero-card">
+        <div class="eyebrow">Snapplanet MVP · v9.3 Depth+Fit</div>
+        <h1>인물 보정컷을 먼저 만들고,<br />관광지 배경에 자연스럽게 합성합니다.</h1>
+        <p>
+          v9.1은 원본 사진을 바로 붙이지 않습니다. 업로드 즉시 인물만 분리해 투명 합성용 컷을 만들고,
+          분리 마스크를 더 강하게 정리하고, 배경 이미지 경로를 자동 점검하고, 입체감 보정과 배경 적합도 분류까지 반영해 최종 PNG 한 장으로 렌더링합니다.
+        </p>
+      </div>
+      <aside class="flow-card">
+        <div class="flow-title">v9 처리 순서</div>
+        <ol class="flow-steps">
+          <li><span class="num">1</span><span>개인 사진 업로드</span></li>
+          <li><span class="num">2</span><span>AI 인물 분리 및 투명 컷 생성</span></li>
+          <li><span class="num">3</span><span>인물 bounding box 계산</span></li>
+          <li><span class="num">4</span><span>관광지 배경 선택</span></li>
+          <li><span class="num">5</span><span>groundY / scale / X 기준 자동 배치</span></li>
+          <li><span class="num">6</span><span>잔여 배경 정리 · 자동 배치 · PNG 다운로드</span></li>
+        </ol>
+      </aside>
+    </section>
+
+    <div id="fileNotice" class="notice">
+      GitHub Pages 체험용 정적 버전입니다.
+      고품질 합성을 원할 경우 remove.bg에서 배경 제거한 투명 PNG를 업로드하세요.
+      원본 사진 업로드 시 브라우저 기본 배경제거 모드로 처리될 수 있으며 품질이 제한될 수 있습니다.
+    </div>
+
+    <section class="grid">
+      <aside class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">1. 인물 사진 업로드</h2>
+          <p class="panel-desc">정면 또는 전신 사진일수록 결과가 안정적입니다. 배경이 복잡하면 브라우저 단일 분리 품질은 제한될 수 있습니다.</p>
+        </div>
+        <div class="panel-body">
+          <label class="upload-box" for="personInput">
+            <input id="personInput" type="file" accept="image/*" />
+            <div>
+              <div class="upload-icon">＋</div>
+              <strong>사진을 선택하세요</strong>
+              <span>업로드하면 자동으로 인물만 분리한 보정컷을 먼저 생성합니다.</span>
+            </div>
+          </label>
+
+          <div id="status" class="status">대기 중입니다. 먼저 인물 사진을 업로드하세요.</div>
+
+          <div class="preview-stack">
+            <div class="mini-preview">
+              <canvas id="personCanvas" width="320" height="420" aria-label="AI 인물 보정컷 미리보기"></canvas>
+            </div>
+            <div class="meta-box">
+              <div class="meta-item">
+                <div class="meta-label">인물 컷 상태</div>
+                <div id="cutState" class="meta-value">미생성</div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-label">감지 영역</div>
+                <div id="bboxState" class="meta-value">-</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="work-area">
+        <div class="panel background-panel">
+          <div class="panel-head">
+            <h2 class="panel-title">2. 관광지 배경 선택</h2>
+            <p class="panel-desc">각 배경에는 v9용 바닥선(groundY), 기본 인물 크기(defaultScale), 권장 위치(suggestedX)와 배경 적합도 분류가 포함되어 있습니다.</p>
+          </div>
+          <div class="panel-body">
+            <div class="toolbar">
+              <div class="tabs" role="tablist" aria-label="도시 필터">
+                <button class="tab-btn active" data-city="전체" type="button">전체</button>
+                <button class="tab-btn" data-city="서울" type="button">서울</button>
+                <button class="tab-btn" data-city="부산" type="button">부산</button>
+              </div>
+              <div class="toolbar-right">
+                <input id="searchInput" class="search" type="search" placeholder="배경 검색: 경복궁, 청계천, 해운대..." />
+                <label class="toggle-pill"><input id="recommendedOnly" type="checkbox" /> 추천 배경만 보기</label>
+              </div>
+            </div>
+            <div id="backgroundGrid" class="bg-grid"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">3. 합성 결과 미리보기 / 다운로드</h2>
+            <p class="panel-desc">미리보기와 다운로드는 같은 최종 canvas를 사용합니다. 따라서 다운로드 이미지에는 UI 문구나 버튼이 들어가지 않습니다.</p>
+          </div>
+          <div class="panel-body result-layout">
+            <div class="canvas-frame">
+              <div id="emptyResult" class="empty-result">
+                인물 사진과 배경을 선택하면<br />최종 합성 이미지가 이곳에 표시됩니다.
+              </div>
+              <canvas id="resultCanvas" width="1440" height="1920" aria-label="최종 합성 결과" style="display:none"></canvas>
+            </div>
+
+            <aside class="controls">
+              <div class="selected-box">
+                <h3 class="selected-title">선택 배경</h3>
+                <p id="selectedBackgroundText" class="selected-text">아직 선택되지 않았습니다.</p>
+                <div id="missingBgNote" class="missing-bg-note"></div>
+                <div id="fitGuideNote" class="fit-guide-note"></div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-row">
+                  <div class="control-top"><span>인물 크기</span><output id="scaleOut">100%</output></div>
+                  <input id="scaleRange" type="range" min="70" max="135" value="100" />
+                </div>
+                <div class="control-row">
+                  <div class="control-top"><span>좌우 위치</span><output id="xOut">0px</output></div>
+                  <input id="xRange" type="range" min="-260" max="260" value="0" />
+                </div>
+                <div class="control-row">
+                  <div class="control-top"><span>상하 위치</span><output id="yOut">0px</output></div>
+                  <input id="yRange" type="range" min="-180" max="180" value="0" />
+                </div>
+              </div>
+
+              <div class="btn-row">
+                <button id="composeBtn" class="btn primary" type="button" disabled>합성 다시 렌더링</button>
+                <button id="resetBtn" class="btn secondary" type="button">위치 초기화</button>
+                <button id="downloadBtn" class="btn dark" type="button" disabled>최종 PNG 다운로드</button>
+              </div>
+
+              <div class="quality-note">
+                현재 공개 체험 링크는 정적 배포 버전입니다. 자동 remove.bg 처리는 서버형 v10에서 지원 예정입니다.
+                고품질 합성을 원할 경우 remove.bg에서 배경 제거한 투명 PNG를 업로드하세요.
+                원본 사진 업로드 시 브라우저 기본 배경제거 모드로 처리될 수 있으며 품질이 제한될 수 있습니다.
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <p class="footer-note">
+      GitHub Pages 체험용 정적 MVP입니다. index.html과 assets/backgrounds 폴더가 함께 배포되어야 배경 이미지가 정상 표시됩니다.
+    </p>
+  </main>
+
+  <script>
+    const OUTPUT_W = 1440;
+    const OUTPUT_H = 1920;
+    const MAX_SEGMENT_SIZE = 1280;
+    const SMALL_MASK_MAX = 220;
+    const STATIC_PAGES_DEMO = true;
+
+    const backgrounds = [
+      { id: "BG-001", nameKo: "가로수길 낮", city: "서울", theme: "도심거리", image: "assets/backgrounds/seoul/BG-001 가로수길 낮.png", groundY: 0.86, defaultScale: 0.58, suggestedX: 0.52, tone: "day" },
+      { id: "BG-002", nameKo: "가로수길 밤", city: "서울", theme: "도심야경", image: "assets/backgrounds/seoul/BG-002 가로수길 밤.png", groundY: 0.86, defaultScale: 0.56, suggestedX: 0.48, tone: "night" },
+      { id: "BG-003", nameKo: "가로수길 골목", city: "서울", theme: "골목거리", image: "assets/backgrounds/seoul/BG-003 가로수길 골목.png", groundY: 0.87, defaultScale: 0.60, suggestedX: 0.50, tone: "day" },
+      { id: "BG-004", nameKo: "경복궁 낮", city: "서울", theme: "궁궐", image: "assets/backgrounds/seoul/BG-004 경복궁 낮.png", groundY: 0.84, defaultScale: 0.52, suggestedX: 0.50, tone: "day" },
+      { id: "BG-005", nameKo: "경복궁 밤", city: "서울", theme: "궁궐야경", image: "assets/backgrounds/seoul/BG-005 경복궁 밤.png", groundY: 0.84, defaultScale: 0.50, suggestedX: 0.48, tone: "night" },
+      { id: "BG-006", nameKo: "남대문", city: "서울", theme: "역사도심", image: "assets/backgrounds/seoul/BG-006 남대문.png", groundY: 0.85, defaultScale: 0.52, suggestedX: 0.53, tone: "day" },
+      { id: "BG-007", nameKo: "남대문시장", city: "서울", theme: "시장거리", image: "assets/backgrounds/seoul/BG-007 남대문시장.png", groundY: 0.88, defaultScale: 0.60, suggestedX: 0.50, tone: "day" },
+      { id: "BG-008", nameKo: "동대문 야경", city: "서울", theme: "도심야경", image: "assets/backgrounds/seoul/BG-008 동대문 야경.png", groundY: 0.83, defaultScale: 0.48, suggestedX: 0.48, tone: "night" },
+      { id: "BG-009", nameKo: "롯데월드 실내", city: "서울", theme: "실내테마파크", image: "assets/backgrounds/seoul/BG-009 롯데월드 실내.png", groundY: 0.87, defaultScale: 0.60, suggestedX: 0.52, tone: "indoor" },
+      { id: "BG-010", nameKo: "롯데월드 야경", city: "서울", theme: "테마파크야경", image: "assets/backgrounds/seoul/BG-010 롯데월드 야경.png", groundY: 0.84, defaultScale: 0.50, suggestedX: 0.50, tone: "night" },
+      { id: "BG-011", nameKo: "롯데월드 전경", city: "서울", theme: "전경", image: "assets/backgrounds/seoul/BG-011 롯데월드 전경.png", groundY: 0.86, defaultScale: 0.52, suggestedX: 0.48, tone: "day" },
+      { id: "BG-012", nameKo: "명동 쇼핑거리 1", city: "서울", theme: "쇼핑거리", image: "assets/backgrounds/seoul/BG-012 명동 쇼핑거리 1.jpg", groundY: 0.88, defaultScale: 0.62, suggestedX: 0.50, tone: "day" },
+      { id: "BG-013", nameKo: "명동 쇼핑거리 2", city: "서울", theme: "쇼핑거리", image: "assets/backgrounds/seoul/BG-013 명동 쇼핑거리 2.jpg", groundY: 0.88, defaultScale: 0.62, suggestedX: 0.52, tone: "day" },
+      { id: "BG-014", nameKo: "명동 쇼핑거리 3", city: "서울", theme: "쇼핑거리", image: "assets/backgrounds/seoul/BG-014 명동 쇼핑거리 3.jpg", groundY: 0.88, defaultScale: 0.60, suggestedX: 0.50, tone: "day" },
+      { id: "BG-015", nameKo: "명동 롯데백화점 야경", city: "서울", theme: "쇼핑야경", image: "assets/backgrounds/seoul/BG-015 명동 롯데백화점 야경.jpg", groundY: 0.86, defaultScale: 0.55, suggestedX: 0.49, tone: "night" },
+      { id: "BG-016", nameKo: "서울타워 노을 전경", city: "서울", theme: "전망노을", image: "assets/backgrounds/seoul/BG-016 서울타워 노을 전경.png", groundY: 0.83, defaultScale: 0.47, suggestedX: 0.52, tone: "sunset" },
+      { id: "BG-017", nameKo: "서울타워 야경 1", city: "서울", theme: "전망야경", image: "assets/backgrounds/seoul/BG-017 서울타워 야경 1.png", groundY: 0.82, defaultScale: 0.46, suggestedX: 0.48, tone: "night" },
+      { id: "BG-018", nameKo: "서울타워 야경 2", city: "서울", theme: "전망야경", image: "assets/backgrounds/seoul/BG-018 서울타워 야경 2.png", groundY: 0.82, defaultScale: 0.46, suggestedX: 0.52, tone: "night" },
+      { id: "BG-019", nameKo: "청계천 야경 1", city: "서울", theme: "도심수변", image: "assets/backgrounds/seoul/BG-019 청계천 야경 1.png", groundY: 0.84, defaultScale: 0.56, suggestedX: 0.50, tone: "night" },
+      { id: "BG-020", nameKo: "청계천 야경 2", city: "서울", theme: "도심수변", image: "assets/backgrounds/seoul/BG-020 청계천 야경 2.png", groundY: 0.84, defaultScale: 0.56, suggestedX: 0.52, tone: "night" },
+      { id: "BG-021", nameKo: "청계천 야경 3", city: "서울", theme: "도심수변", image: "assets/backgrounds/seoul/BG-021 청계천 야경 3.png", groundY: 0.84, defaultScale: 0.56, suggestedX: 0.48, tone: "night" },
+      { id: "BG-022", nameKo: "낙동강 하구언 일몰", city: "부산", theme: "수변일몰", image: "assets/backgrounds/busan/BG-022 낙동강 하구언 일몰.jpg", groundY: 0.84, defaultScale: 0.50, suggestedX: 0.52, tone: "sunset" },
+      { id: "BG-023", nameKo: "광안대교 야경 1", city: "부산", theme: "해안야경", image: "assets/backgrounds/busan/BG-023 광안대교 야경 1.jpg", groundY: 0.83, defaultScale: 0.48, suggestedX: 0.50, tone: "night" },
+      { id: "BG-024", nameKo: "광안대교 수영강 방향 1", city: "부산", theme: "수변도시", image: "assets/backgrounds/busan/BG-024 광안대교 수영강 방향 1.jpg", groundY: 0.84, defaultScale: 0.50, suggestedX: 0.50, tone: "day" },
+      { id: "BG-025", nameKo: "광안대교 수영강 방향 1", city: "부산", theme: "수변도시", image: "assets/backgrounds/busan/BG-025 광안대교 수영강 방향 1.jpg", groundY: 0.84, defaultScale: 0.50, suggestedX: 0.52, tone: "day" },
+      { id: "BG-026", nameKo: "BIFF 거리", city: "부산", theme: "영화거리", image: "assets/backgrounds/busan/BG-026 BIFF 거리.jpg", groundY: 0.88, defaultScale: 0.62, suggestedX: 0.50, tone: "day" },
+      { id: "BG-027", nameKo: "광복로 패션거리", city: "부산", theme: "쇼핑거리", image: "assets/backgrounds/busan/BG-027 광복로 패션거리.jpg", groundY: 0.88, defaultScale: 0.62, suggestedX: 0.50, tone: "day" },
+      { id: "BG-028", nameKo: "신세계 센텀시티", city: "부산", theme: "쇼핑실내", image: "assets/backgrounds/busan/BG-028 신세계 센텀시티.jpg", groundY: 0.87, defaultScale: 0.58, suggestedX: 0.52, tone: "indoor" },
+      { id: "BG-029", nameKo: "부산영화촬영 스튜디오", city: "부산", theme: "콘텐츠체험", image: "assets/backgrounds/busan/BG-029 부산영화촬영 스튜디오.jpg", groundY: 0.87, defaultScale: 0.60, suggestedX: 0.48, tone: "indoor" },
+      { id: "BG-030", nameKo: "요트경기장", city: "부산", theme: "마리나", image: "assets/backgrounds/busan/BG-030 요트경기장.jpg", groundY: 0.85, defaultScale: 0.53, suggestedX: 0.52, tone: "day" },
+      { id: "BG-031", nameKo: "자갈치시장", city: "부산", theme: "시장거리", image: "assets/backgrounds/busan/BG-031 자갈치시장.jpg", groundY: 0.88, defaultScale: 0.62, suggestedX: 0.50, tone: "day" },
+      { id: "BG-032", nameKo: "해운대해수욕장", city: "부산", theme: "해변", image: "assets/backgrounds/busan/BG-032 해운대해수욕장.jpg", groundY: 0.86, defaultScale: 0.56, suggestedX: 0.50, tone: "day" }
+    ];
+
+    const backgroundProfiles = {
+      "BG-001": { fitGrade: "A", fitLabel: "추천", fitReason: "거리 원근과 바닥선이 분명해서 인물 합성에 유리합니다.", shadowDirection: 0.22, perspectiveSoftness: 1.0 },
+      "BG-002": { fitGrade: "B", fitLabel: "주의", fitReason: "야간 조명 차이가 있어 톤 보정이 조금 더 필요합니다.", shadowDirection: 0.20, perspectiveSoftness: 1.06 },
+      "BG-003": { fitGrade: "A", fitLabel: "추천", fitReason: "골목 바닥선과 인물 설 위치가 비교적 명확합니다.", shadowDirection: 0.18, perspectiveSoftness: 1.0 },
+      "BG-004": { fitGrade: "A", fitLabel: "추천", fitReason: "넓은 전경과 바닥면이 안정적입니다.", shadowDirection: 0.16, perspectiveSoftness: 0.96 },
+      "BG-005": { fitGrade: "B", fitLabel: "주의", fitReason: "궁궐 야경 특성상 인물 톤을 어둡게 맞춰야 자연스럽습니다.", shadowDirection: 0.18, perspectiveSoftness: 1.06 },
+      "BG-006": { fitGrade: "A", fitLabel: "추천", fitReason: "정면형 관광지 컷이라 인물 배치가 쉽습니다.", shadowDirection: 0.16, perspectiveSoftness: 0.98 },
+      "BG-007": { fitGrade: "A", fitLabel: "추천", fitReason: "시장 거리형 배경이라 현장감이 잘 살아납니다.", shadowDirection: 0.20, perspectiveSoftness: 1.0 },
+      "BG-008": { fitGrade: "B", fitLabel: "주의", fitReason: "야경과 반사광 때문에 입체감 보정이 더 필요합니다.", shadowDirection: 0.22, perspectiveSoftness: 1.08 },
+      "BG-009": { fitGrade: "A", fitLabel: "추천", fitReason: "실내 바닥과 공간감이 비교적 잘 드러납니다.", shadowDirection: 0.14, perspectiveSoftness: 0.94 },
+      "BG-010": { fitGrade: "B", fitLabel: "주의", fitReason: "야간 테마파크 조명이 강해 인물 톤 차이가 날 수 있습니다.", shadowDirection: 0.24, perspectiveSoftness: 1.06 },
+      "BG-011": { fitGrade: "B", fitLabel: "주의", fitReason: "전경형 사진이라 인물 위치를 잘 잡아야 합니다.", shadowDirection: 0.20, perspectiveSoftness: 1.02 },
+      "BG-012": { fitGrade: "A", fitLabel: "추천", fitReason: "쇼핑거리 보행면이 명확해 합성 안정성이 좋습니다.", shadowDirection: 0.18, perspectiveSoftness: 1.0 },
+      "BG-013": { fitGrade: "A", fitLabel: "추천", fitReason: "중앙 보행 공간이 넓어 인물 합성에 적합합니다.", shadowDirection: 0.18, perspectiveSoftness: 1.0 },
+      "BG-014": { fitGrade: "A", fitLabel: "추천", fitReason: "거리형 배경이라 사람이 서 있는 느낌을 주기 좋습니다.", shadowDirection: 0.18, perspectiveSoftness: 1.0 },
+      "BG-015": { fitGrade: "B", fitLabel: "주의", fitReason: "야경과 쇼윈도 광원이 섞여 톤 조정이 필요합니다.", shadowDirection: 0.22, perspectiveSoftness: 1.06 },
+      "BG-016": { fitGrade: "B", fitLabel: "주의", fitReason: "노을 배경은 인물 색온도 보정이 중요합니다.", shadowDirection: 0.16, perspectiveSoftness: 1.02 },
+      "BG-017": { fitGrade: "B", fitLabel: "주의", fitReason: "전망 야경은 배경이 멀어 입체감이 약해질 수 있습니다.", shadowDirection: 0.24, perspectiveSoftness: 1.08 },
+      "BG-018": { fitGrade: "B", fitLabel: "주의", fitReason: "전망 야경 특성상 인물 컷이 살짝 떠 보일 수 있습니다.", shadowDirection: 0.24, perspectiveSoftness: 1.08 },
+      "BG-019": { fitGrade: "A", fitLabel: "추천", fitReason: "산책로형 수변 배경으로 인물 접지감을 만들기 좋습니다.", shadowDirection: 0.18, perspectiveSoftness: 1.02 },
+      "BG-020": { fitGrade: "A", fitLabel: "추천", fitReason: "바닥면과 수변 구조가 안정적입니다.", shadowDirection: 0.18, perspectiveSoftness: 1.02 },
+      "BG-021": { fitGrade: "A", fitLabel: "추천", fitReason: "보행 동선이 분명해 자연스러운 합성이 가능합니다.", shadowDirection: 0.18, perspectiveSoftness: 1.02 },
+      "BG-022": { fitGrade: "B", fitLabel: "주의", fitReason: "일몰광 때문에 따뜻한 색 보정이 필요합니다.", shadowDirection: 0.20, perspectiveSoftness: 1.04 },
+      "BG-023": { fitGrade: "A", fitLabel: "추천", fitReason: "해안 야경 배경으로 접지 그림자와 분위기 표현이 용이합니다.", shadowDirection: 0.20, perspectiveSoftness: 1.06 },
+      "BG-024": { fitGrade: "A", fitLabel: "추천", fitReason: "수변 도시 배경이라 인물 배치가 비교적 자연스럽습니다.", shadowDirection: 0.18, perspectiveSoftness: 1.0 },
+      "BG-025": { fitGrade: "A", fitLabel: "추천", fitReason: "수변 바닥면이 잘 보이는 컷입니다.", shadowDirection: 0.18, perspectiveSoftness: 1.0 },
+      "BG-026": { fitGrade: "C", fitLabel: "비추천", fitReason: "바닥 클로즈업/하향 시점 배경이라 인물을 세우면 스티커 느낌이 강해질 수 있습니다.", shadowDirection: 0.10, perspectiveSoftness: 1.18 },
+      "BG-027": { fitGrade: "A", fitLabel: "추천", fitReason: "거리형 패션거리 배경으로 인물 합성이 잘 맞습니다.", shadowDirection: 0.18, perspectiveSoftness: 1.0 },
+      "BG-028": { fitGrade: "A", fitLabel: "추천", fitReason: "실내 공간감과 바닥면이 상대적으로 명확합니다.", shadowDirection: 0.14, perspectiveSoftness: 0.94 },
+      "BG-029": { fitGrade: "B", fitLabel: "주의", fitReason: "실내 촬영장은 조명 방향이 독특해 추가 보정이 필요할 수 있습니다.", shadowDirection: 0.12, perspectiveSoftness: 0.96 },
+      "BG-030": { fitGrade: "A", fitLabel: "추천", fitReason: "마리나 배경의 바닥선이 비교적 안정적입니다.", shadowDirection: 0.18, perspectiveSoftness: 1.0 },
+      "BG-031": { fitGrade: "A", fitLabel: "추천", fitReason: "시장형 거리 배경으로 현장감이 좋습니다.", shadowDirection: 0.18, perspectiveSoftness: 1.0 },
+      "BG-032": { fitGrade: "A", fitLabel: "추천", fitReason: "해변 배경은 사람 합성에 가장 무난한 편입니다.", shadowDirection: 0.14, perspectiveSoftness: 0.98 }
+    };
+
+    const backgroundFitCriteria = {
+      A: "거리, 산책로, 해변, 광장처럼 인물이 설 바닥면과 원근이 비교적 명확한 배경",
+      B: "야경, 노을, 전경처럼 톤 또는 거리감 보정이 필요한 배경",
+      C: "바닥 클로즈업, 하향 시점처럼 사람을 세우면 붙인 느낌이 강해지는 배경"
+    };
+
+    const backgroundTypeScaleGuides = {
+      "도심거리": { scale: 0.88, maxVisible: 0.58 },
+      "골목거리": { scale: 0.88, maxVisible: 0.58 },
+      "광장형": { scale: 0.90, maxVisible: 0.56 },
+      "수변산책로": { scale: 0.82, maxVisible: 0.52 },
+      "수변도시": { scale: 0.86, maxVisible: 0.52 },
+      "해안야경": { scale: 0.84, maxVisible: 0.50 },
+      "해변": { scale: 0.90, maxVisible: 0.56 },
+      "전경형": { scale: 0.82, maxVisible: 0.50 },
+      "조망야경": { scale: 0.80, maxVisible: 0.46 },
+      "조망노을": { scale: 0.82, maxVisible: 0.48 },
+      "실내보행": { scale: 0.88, maxVisible: 0.56 },
+      "하향시점": { scale: 0.78, maxVisible: 0.50 }
+    };
+
+    const sceneTypeDefaults = {
+      "도심거리": { sceneType: "shopping_street", category: "거리형", groundType: "walkway", perspective: "street", crowdLevel: "medium", lightingType: "day", autoToneProfile: { brightness: 0.00, contrast: 0.03, saturation: -0.01, warmth: 0.00 }, shadowProfile: { opacity: 0.24, blur: 18, offsetX: 0, offsetY: 8, scaleX: 1.05, scaleY: 0.34 } },
+      "도심야경": { sceneType: "city_night", category: "야경거리형", groundType: "walkway", perspective: "street", crowdLevel: "medium", lightingType: "night", autoToneProfile: { brightness: -0.12, contrast: 0.08, saturation: -0.10, warmth: -0.02 }, shadowProfile: { opacity: 0.32, blur: 24, offsetX: 2, offsetY: 10, scaleX: 1.12, scaleY: 0.36 } },
+      "수변산책로": { sceneType: "cheonggyecheon", category: "수변형", groundType: "walkway", perspective: "wide", crowdLevel: "low", lightingType: "night", autoToneProfile: { brightness: -0.13, contrast: 0.08, saturation: -0.09, warmth: -0.03 }, shadowProfile: { opacity: 0.30, blur: 24, offsetX: 0, offsetY: 10, scaleX: 1.16, scaleY: 0.34 } },
+      "수변도시": { sceneType: "waterside", category: "수변형", groundType: "platform", perspective: "wide", crowdLevel: "low", lightingType: "day", autoToneProfile: { brightness: -0.02, contrast: 0.04, saturation: -0.02, warmth: 0.00 }, shadowProfile: { opacity: 0.22, blur: 20, offsetX: 0, offsetY: 9, scaleX: 1.14, scaleY: 0.34 } },
+      "해안야경": { sceneType: "seaside_night", category: "해안형", groundType: "promenade", perspective: "wide", crowdLevel: "low", lightingType: "night", autoToneProfile: { brightness: -0.14, contrast: 0.08, saturation: -0.10, warmth: -0.02 }, shadowProfile: { opacity: 0.30, blur: 25, offsetX: 1, offsetY: 10, scaleX: 1.12, scaleY: 0.34 } },
+      "해변": { sceneType: "beach", category: "해변형", groundType: "sand", perspective: "wide", crowdLevel: "low", lightingType: "day", autoToneProfile: { brightness: 0.01, contrast: 0.03, saturation: 0.00, warmth: 0.02 }, shadowProfile: { opacity: 0.20, blur: 22, offsetX: 0, offsetY: 9, scaleX: 1.18, scaleY: 0.32 } },
+      "조망야경": { sceneType: "wide_night_view", category: "전경형", groundType: "viewpoint", perspective: "wide", crowdLevel: "low", lightingType: "night", autoToneProfile: { brightness: -0.16, contrast: 0.08, saturation: -0.12, warmth: -0.03 }, shadowProfile: { opacity: 0.24, blur: 28, offsetX: 0, offsetY: 8, scaleX: 1.10, scaleY: 0.30 } },
+      "조망노을": { sceneType: "sunset_view", category: "전경형", groundType: "viewpoint", perspective: "wide", crowdLevel: "low", lightingType: "sunset", autoToneProfile: { brightness: -0.08, contrast: 0.05, saturation: 0.02, warmth: 0.10 }, shadowProfile: { opacity: 0.22, blur: 24, offsetX: -2, offsetY: 9, scaleX: 1.12, scaleY: 0.32 } },
+      "실내보행": { sceneType: "indoor_walkway", category: "실내형", groundType: "floor", perspective: "interior", crowdLevel: "medium", lightingType: "indoor", autoToneProfile: { brightness: -0.03, contrast: 0.04, saturation: -0.02, warmth: 0.03 }, shadowProfile: { opacity: 0.25, blur: 18, offsetX: 0, offsetY: 7, scaleX: 1.06, scaleY: 0.34 } },
+      "하향시점": { sceneType: "awkward_perspective", category: "비추천", groundType: "closeup_floor", perspective: "overhead", crowdLevel: "high", lightingType: "day", autoToneProfile: { brightness: -0.02, contrast: 0.03, saturation: -0.03, warmth: 0.00 }, shadowProfile: { opacity: 0.34, blur: 16, offsetX: 0, offsetY: 8, scaleX: 1.28, scaleY: 0.28 } }
+    };
+    Object.assign(sceneTypeDefaults, {
+      "야경광장": sceneTypeDefaults["도심야경"],
+      "넓은야경": sceneTypeDefaults["조망야경"],
+      "전경형": sceneTypeDefaults["조망야경"],
+      "수변일몰": sceneTypeDefaults["조망노을"],
+      "마리나": sceneTypeDefaults["수변도시"],
+      "시장거리": sceneTypeDefaults["도심거리"],
+      "실내촬영장": sceneTypeDefaults["실내보행"]
+    });
+
+    const placementProfiles = {
+      "BG-001": { type: "도심거리", scale: 0.88, groundOffset: 10, xOffset: -0.01, maxVisible: 0.58, placementZones: [{ x: 0.48, y: 0.865, w: 0.18, h: 0.10, priority: 1 }] },
+      "BG-002": { type: "도심야경", scale: 0.86, groundOffset: 8, xOffset: 0.00, maxVisible: 0.56, placementZones: [{ x: 0.48, y: 0.865, w: 0.18, h: 0.10, priority: 1 }] },
+      "BG-003": { type: "골목거리", scale: 0.88, groundOffset: 12, xOffset: 0.00, maxVisible: 0.58, placementZones: [{ x: 0.50, y: 0.875, w: 0.20, h: 0.10, priority: 1 }] },
+      "BG-004": { type: "광장형", scale: 0.90, groundOffset: 18, xOffset: 0.00, maxVisible: 0.56, placementZones: [{ x: 0.50, y: 0.855, w: 0.22, h: 0.10, priority: 1 }] },
+      "BG-005": { type: "야경광장", scale: 0.88, groundOffset: 16, xOffset: 0.00, maxVisible: 0.54, placementZones: [{ x: 0.48, y: 0.850, w: 0.20, h: 0.10, priority: 1 }] },
+      "BG-008": { type: "넓은야경", scale: 0.86, groundOffset: 10, xOffset: 0.00, maxVisible: 0.52 },
+      "BG-009": { type: "실내보행", scale: 0.88, groundOffset: 8, xOffset: 0.00, maxVisible: 0.58 },
+      "BG-011": { type: "전경형", scale: 0.82, groundOffset: 4, xOffset: 0.00, maxVisible: 0.50 },
+      "BG-012": { type: "도심거리", scale: 0.86, groundOffset: 8, xOffset: 0.00, maxVisible: 0.58, placementZones: [{ x: 0.52, y: 0.885, w: 0.18, h: 0.10, priority: 1, label: "중앙 보행로" }, { x: 0.66, y: 0.875, w: 0.16, h: 0.10, priority: 2, label: "우측 보행 흐름" }] },
+      "BG-013": { type: "도심거리", scale: 0.87, groundOffset: 8, xOffset: -0.01, maxVisible: 0.58, placementZones: [{ x: 0.50, y: 0.885, w: 0.18, h: 0.10, priority: 1, label: "중앙 보행 공간" }, { x: 0.64, y: 0.875, w: 0.16, h: 0.10, priority: 2, label: "우측 보행 공간" }] },
+      "BG-014": { type: "도심거리", scale: 0.88, groundOffset: 8, xOffset: 0.00, maxVisible: 0.58, placementZones: [{ x: 0.50, y: 0.885, w: 0.18, h: 0.10, priority: 1, label: "거리 보행면" }] },
+      "BG-016": { type: "조망노을", scale: 0.82, groundOffset: 2, xOffset: 0.01, maxVisible: 0.48 },
+      "BG-017": { type: "조망야경", scale: 0.80, groundOffset: 2, xOffset: 0.00, maxVisible: 0.46 },
+      "BG-018": { type: "조망야경", scale: 0.80, groundOffset: 2, xOffset: 0.01, maxVisible: 0.46 },
+      "BG-019": { type: "수변산책로", scale: 0.82, groundOffset: 10, xOffset: 0.00, maxVisible: 0.52, placementZones: [{ x: 0.72, y: 0.855, w: 0.18, h: 0.10, priority: 1, label: "우측 보행로" }, { x: 0.58, y: 0.865, w: 0.14, h: 0.10, priority: 2, label: "중앙 우측 바닥" }], avoidZones: [{ x: 0.36, y: 0.80, w: 0.40, h: 0.28, label: "수로 영역" }] },
+      "BG-020": { type: "수변산책로", scale: 0.82, groundOffset: 10, xOffset: 0.00, maxVisible: 0.52, placementZones: [{ x: 0.70, y: 0.858, w: 0.18, h: 0.10, priority: 1, label: "우측 보행로" }, { x: 0.56, y: 0.866, w: 0.14, h: 0.10, priority: 2, label: "중앙 우측 바닥" }], avoidZones: [{ x: 0.34, y: 0.80, w: 0.42, h: 0.28, label: "수로 영역" }] },
+      "BG-021": { type: "수변산책로", scale: 0.82, groundOffset: 10, xOffset: 0.00, maxVisible: 0.52, placementZones: [{ x: 0.68, y: 0.858, w: 0.18, h: 0.10, priority: 1, label: "우측 보행로" }, { x: 0.54, y: 0.866, w: 0.14, h: 0.10, priority: 2, label: "중앙 우측 바닥" }], avoidZones: [{ x: 0.32, y: 0.80, w: 0.42, h: 0.28, label: "수로 영역" }] },
+      "BG-022": { type: "수변일몰", scale: 0.84, groundOffset: 8, xOffset: 0.00, maxVisible: 0.50, placementZones: [{ x: 0.62, y: 0.845, w: 0.18, h: 0.10, priority: 1, label: "강변 가장자리" }], avoidZones: [{ x: 0.36, y: 0.74, w: 0.50, h: 0.28, label: "수면 영역" }] },
+      "BG-023": { type: "해안야경", scale: 0.84, groundOffset: 10, xOffset: 0.00, maxVisible: 0.50, placementZones: [{ x: 0.54, y: 0.835, w: 0.20, h: 0.10, priority: 1 }] },
+      "BG-024": { type: "수변도시", scale: 0.86, groundOffset: 10, xOffset: 0.00, maxVisible: 0.52, placementZones: [{ x: 0.60, y: 0.845, w: 0.20, h: 0.10, priority: 1 }], avoidZones: [{ x: 0.38, y: 0.75, w: 0.42, h: 0.25 }] },
+      "BG-025": { type: "수변도시", scale: 0.86, groundOffset: 10, xOffset: -0.01, maxVisible: 0.52, placementZones: [{ x: 0.62, y: 0.845, w: 0.20, h: 0.10, priority: 1 }], avoidZones: [{ x: 0.38, y: 0.75, w: 0.42, h: 0.25 }] },
+      "BG-026": { type: "하향시점", scale: 0.78, groundOffset: 34, xOffset: -0.03, maxVisible: 0.50, contactBoost: 1.22 },
+      "BG-027": { type: "도심거리", scale: 0.88, groundOffset: 8, xOffset: 0.00, maxVisible: 0.58 },
+      "BG-028": { type: "실내보행", scale: 0.88, groundOffset: 8, xOffset: 0.00, maxVisible: 0.56 },
+      "BG-029": { type: "실내촬영장", scale: 0.84, groundOffset: 8, xOffset: 0.00, maxVisible: 0.52 },
+      "BG-030": { type: "마리나", scale: 0.88, groundOffset: 12, xOffset: 0.00, maxVisible: 0.54, placementZones: [{ x: 0.62, y: 0.858, w: 0.18, h: 0.10, priority: 1 }] },
+      "BG-031": { type: "시장거리", scale: 0.88, groundOffset: 8, xOffset: 0.00, maxVisible: 0.58 },
+      "BG-032": { type: "해변", scale: 0.90, groundOffset: 14, xOffset: 0.00, maxVisible: 0.56, placementZones: [{ x: 0.50, y: 0.865, w: 0.24, h: 0.10, priority: 1 }] }
+    };
+
+    backgrounds.forEach((bg) => {
+      const profile = backgroundProfiles[bg.id] || { fitGrade: "B", fitLabel: "주의", fitReason: "기본 분류", shadowDirection: 0.18, perspectiveSoftness: 1.0 };
+      const placement = placementProfiles[bg.id] || {};
+      const typeDefaults = sceneTypeDefaults[placement.type] || sceneTypeDefaults[bg.tone === "night" ? "도심야경" : "도심거리"];
+      Object.assign(bg, profile, typeDefaults, {
+        fitCriteria: backgroundFitCriteria[profile.fitGrade],
+        placement,
+        autoToneProfile: { ...(typeDefaults.autoToneProfile || {}), ...(placement.autoToneProfile || {}) },
+        shadowProfile: { ...(typeDefaults.shadowProfile || {}), ...(placement.shadowProfile || {}) }
+      });
+    });
+
+    const personInput = document.getElementById("personInput");
+    const statusEl = document.getElementById("status");
+    const cutStateEl = document.getElementById("cutState");
+    const bboxStateEl = document.getElementById("bboxState");
+    const personPreviewCanvas = document.getElementById("personCanvas");
+    const personPreviewCtx = personPreviewCanvas.getContext("2d");
+    const backgroundGrid = document.getElementById("backgroundGrid");
+    const searchInput = document.getElementById("searchInput");
+    const recommendedOnlyCheck = document.getElementById("recommendedOnly");
+    const selectedBackgroundText = document.getElementById("selectedBackgroundText");
+    const missingBgNote = document.getElementById("missingBgNote");
+    const fitGuideNote = document.getElementById("fitGuideNote");
+    const resultCanvas = document.getElementById("resultCanvas");
+    const resultCtx = resultCanvas.getContext("2d");
+    const emptyResult = document.getElementById("emptyResult");
+    const composeBtn = document.getElementById("composeBtn");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const scaleRange = document.getElementById("scaleRange");
+    const xRange = document.getElementById("xRange");
+    const yRange = document.getElementById("yRange");
+    const scaleOut = document.getElementById("scaleOut");
+    const xOut = document.getElementById("xOut");
+    const yOut = document.getElementById("yOut");
+    const fileNotice = document.getElementById("fileNotice");
+
+    let selfieSegmentation = null;
+    let pendingSegmentation = null;
+    let personCut = null;
+    let selectedBg = backgrounds[0];
+    let currentCity = "전체";
+    let onlyRecommended = false;
+    let bgImageCache = new Map();
+    let bgResolvedUrlCache = new Map();
+    let bgMissingPathCache = new Map();
+    let lastRendered = false;
+
+    if (location.protocol === "file:") {
+      fileNotice.classList.add("show");
+    }
+
+    drawEmptyPersonPreview();
+    renderBackgrounds();
+    selectBackground(backgrounds[0]);
+    bindEvents();
+    initSelfieSegmentation();
+    setStatus("현재 공개 체험 링크는 정적 배포 버전입니다. 고품질 합성은 remove.bg에서 만든 투명 PNG 업로드를 권장합니다.", "warn");
+
+    function bindEvents() {
+      personInput.addEventListener("change", handlePersonUpload);
+      searchInput.addEventListener("input", renderBackgrounds);
+      recommendedOnlyCheck.addEventListener("change", () => {
+        onlyRecommended = recommendedOnlyCheck.checked;
+        renderBackgrounds();
+      });
+      composeBtn.addEventListener("click", () => composeFinalImage());
+      downloadBtn.addEventListener("click", downloadFinalPNG);
+      resetBtn.addEventListener("click", resetControls);
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentCity = btn.dataset.city;
+          renderBackgrounds();
+        });
+      });
+
+      [scaleRange, xRange, yRange].forEach((range) => {
+        range.addEventListener("input", () => {
+          syncControlLabels();
+          if (personCut && selectedBg) composeFinalImage(false);
+        });
+      });
+    }
+
+    function syncControlLabels() {
+      scaleOut.value = `${scaleRange.value}%`;
+      xOut.value = `${xRange.value}px`;
+      yOut.value = `${yRange.value}px`;
+    }
+
+    function resetControls() {
+      scaleRange.value = 100;
+      xRange.value = 0;
+      yRange.value = 0;
+      syncControlLabels();
+      setStatus("위치 초기화: 배경별 자동 배치 추천값으로 복귀했습니다.", "ok");
+      if (personCut && selectedBg) composeFinalImage();
+    }
+
+    function setStatus(message, type = "") {
+      statusEl.textContent = message;
+      statusEl.className = `status ${type}`.trim();
+    }
+
+    async function initSelfieSegmentation() {
+      try {
+        if (typeof SelfieSegmentation === "undefined") {
+          throw new Error("MediaPipe SelfieSegmentation CDN을 불러오지 못했습니다.");
+        }
+
+        selfieSegmentation = new SelfieSegmentation({
+          locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/${file}`
+        });
+
+        selfieSegmentation.setOptions({
+          modelSelection: 1,
+          selfieMode: false
+        });
+
+        selfieSegmentation.onResults((results) => {
+          if (!pendingSegmentation) return;
+          const task = pendingSegmentation;
+          pendingSegmentation = null;
+          try {
+            const cut = buildPersonCutout(results, task.sourceCanvas);
+            cut.method = "mediapipe";
+            task.resolve(cut);
+          } catch (error) {
+            task.reject(error);
+          }
+        });
+      } catch (error) {
+        console.error(error);
+        setStatus("AI 인물 분리 모듈을 초기화하지 못했습니다. 인터넷 연결 또는 CDN 차단 여부를 확인하세요.", "danger");
+      }
+    }
+
+    async function handlePersonUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith("image/")) {
+        setStatus("이미지 파일만 업로드할 수 있습니다.", "danger");
+        return;
+      }
+
+      setStatus("이미지를 확인합니다. 투명 PNG는 바로 합성하고, 원본 사진은 브라우저 기본 배경제거 모드로 처리합니다.", "warn");
+      cutStateEl.textContent = "처리 중";
+      bboxStateEl.textContent = "계산 중";
+      downloadBtn.disabled = true;
+      composeBtn.disabled = true;
+      lastRendered = false;
+
+      try {
+        const img = await loadImageFromFile(file);
+        const sourceCanvas = createResizedSourceCanvas(img);
+        personCut = await createPersonCutFromUpload(file, sourceCanvas);
+        drawPersonPreview(personCut.canvas);
+        cutStateEl.textContent = getCutStateLabel(personCut.method);
+        bboxStateEl.textContent = `${personCut.bbox.width} × ${personCut.bbox.height}`;
+        composeBtn.disabled = false;
+        await composeFinalImage(false);
+        setStatus(getCutStatusMessage(personCut.method), personCut.method === "mediapipe" ? "warn" : "ok");
+      } catch (error) {
+        console.error(error);
+        personCut = null;
+        drawEmptyPersonPreview();
+        cutStateEl.textContent = "실패";
+        bboxStateEl.textContent = "-";
+        setStatus("인물 분리 중 오류가 발생했습니다. 투명 PNG를 업로드하거나 다른 사진으로 다시 시도하세요.", "danger");
+      }
+    }
+
+    function loadImageFromFile(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          resolve(img);
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error("이미지 파일을 읽지 못했습니다."));
+        };
+        img.src = url;
+      });
+    }
+
+    async function createPersonCutFromUpload(file, sourceCanvas) {
+      if (isLikelyTransparentPng(file) && canvasHasUsefulTransparency(sourceCanvas)) {
+        const cut = cropTransparentPersonCanvas(sourceCanvas);
+        cut.method = "transparent-png";
+        return cut;
+      }
+
+      setStatus("정적 배포 버전에서는 자동 remove.bg 처리를 사용하지 않습니다. 브라우저 기본 배경제거 모드로 처리합니다.", "warn");
+      return removeBackgroundWithFallback(file, sourceCanvas);
+    }
+
+    function isLikelyTransparentPng(file) {
+      return file && (file.type === "image/png" || /\.png$/i.test(file.name || ""));
+    }
+
+    function canvasHasUsefulTransparency(canvas) {
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let transparent = 0;
+      let semiOrSolid = 0;
+      for (let i = 3; i < data.length; i += 4) {
+        const alpha = data[i];
+        if (alpha < 245) transparent++;
+        if (alpha > 24) semiOrSolid++;
+      }
+      const total = data.length / 4;
+      return transparent > total * 0.01 && semiOrSolid > total * 0.02;
+    }
+
+    function getCutStateLabel(method) {
+      if (method === "transparent-png") return "투명 PNG 사용";
+      return "브라우저 모드 완료";
+    }
+
+    function getCutStatusMessage(method) {
+      if (method === "transparent-png") return "투명 PNG를 감지해 배경제거 단계를 생략하고 바로 합성했습니다.";
+      return "원본 사진을 브라우저 기본 배경제거 모드로 처리했습니다. 고품질 합성을 원할 경우 remove.bg에서 배경 제거한 투명 PNG를 업로드하세요.";
+    }
+
+    function createResizedSourceCanvas(img) {
+      const scale = Math.min(1, MAX_SEGMENT_SIZE / Math.max(img.naturalWidth, img.naturalHeight));
+      const w = Math.max(1, Math.round(img.naturalWidth * scale));
+      const h = Math.max(1, Math.round(img.naturalHeight * scale));
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(img, 0, 0, w, h);
+      return canvas;
+    }
+
+    async function removeBackgroundWithFallback(file, sourceCanvas) {
+      if (!selfieSegmentation) {
+        await initSelfieSegmentation();
+      }
+      const fallbackCut = await segmentPerson(sourceCanvas);
+      fallbackCut.method = "mediapipe";
+      return fallbackCut;
+    }
+
+    function cropTransparentPersonCanvas(sourceCanvas) {
+      const w = sourceCanvas.width;
+      const h = sourceCanvas.height;
+      const ctx = sourceCanvas.getContext("2d", { willReadFrequently: true });
+      cleanupTransparentCanvasAlpha(ctx, w, h);
+      const data = ctx.getImageData(0, 0, w, h).data;
+      let minX = w, minY = h, maxX = 0, maxY = 0;
+      let found = false;
+
+      for (let i = 0; i < data.length; i += 4) {
+        const alpha = data[i + 3];
+        if (alpha <= 30) continue;
+        const pixelIndex = i / 4;
+        const x = pixelIndex % w;
+        const y = Math.floor(pixelIndex / w);
+        if (x < minX) minX = x;
+        if (y < minY) minY = y;
+        if (x > maxX) maxX = x;
+        if (y > maxY) maxY = y;
+        found = true;
+      }
+
+      if (!found) {
+        throw new Error("remove.bg 결과에서 인물 영역을 찾지 못했습니다.");
+      }
+
+      const boxW = Math.max(1, maxX - minX + 1);
+      const boxH = Math.max(1, maxY - minY + 1);
+      const padX = Math.round(boxW * 0.045);
+      const padTop = Math.round(boxH * 0.065);
+      const padBottom = Math.round(boxH * 0.035);
+      const cropX = clamp(minX - padX, 0, w - 1);
+      const cropY = clamp(minY - padTop, 0, h - 1);
+      const cropMaxX = clamp(maxX + padX, 0, w - 1);
+      const cropMaxY = clamp(maxY + padBottom, 0, h - 1);
+      const cropW = Math.max(1, cropMaxX - cropX + 1);
+      const cropH = Math.max(1, cropMaxY - cropY + 1);
+      const cropCanvas = document.createElement("canvas");
+      cropCanvas.width = cropW;
+      cropCanvas.height = cropH;
+      const cropCtx = cropCanvas.getContext("2d", { willReadFrequently: true });
+      cropCtx.imageSmoothingEnabled = true;
+      cropCtx.imageSmoothingQuality = "high";
+      cropCtx.clearRect(0, 0, cropW, cropH);
+      cropCtx.drawImage(sourceCanvas, cropX, cropY, cropW, cropH, 0, 0, cropW, cropH);
+      softenTransparentCanvasEdges(cropCtx, cropW, cropH);
+
+      return {
+        canvas: cropCanvas,
+        bbox: {
+          x: minX - cropX,
+          y: minY - cropY,
+          width: boxW,
+          height: boxH,
+          footY: getTransparentFootY(sourceCanvas, minX, minY, maxX, maxY) - cropY,
+          centerX: getTransparentWeightedCenterX(sourceCanvas, minX, minY, maxX, maxY) - cropX
+        },
+        sourceSize: { width: w, height: h },
+        focusBox: { x0: minX, y0: minY, x1: maxX, y1: maxY },
+        method: "transparent-png"
+      };
+    }
+
+    function getTransparentFootY(sourceCanvas, minX, minY, maxX, maxY) {
+      const w = sourceCanvas.width;
+      const ctx = sourceCanvas.getContext("2d", { willReadFrequently: true });
+      const data = ctx.getImageData(0, 0, sourceCanvas.width, sourceCanvas.height).data;
+      const boxW = Math.max(1, maxX - minX + 1);
+      for (let y = maxY; y >= minY; y--) {
+        let support = 0;
+        let mass = 0;
+        for (let x = minX; x <= maxX; x++) {
+          const alpha = data[(y * w + x) * 4 + 3] / 255;
+          if (alpha > 0.18) support++;
+          mass += alpha;
+        }
+        if (support > boxW * 0.045 || mass > boxW * 0.065) return y;
+      }
+      return maxY;
+    }
+
+    function cleanupTransparentCanvasAlpha(ctx, w, h) {
+      const imageData = ctx.getImageData(0, 0, w, h);
+      const data = imageData.data;
+      const rowStats = getAlphaRowStats(data, w, h);
+      for (let i = 0; i < data.length; i += 4) {
+        const pixelIndex = i / 4;
+        const x = pixelIndex % w;
+        const y = Math.floor(pixelIndex / w);
+        let alpha = data[i + 3];
+        const edge = Math.min(x, y, w - 1 - x, h - 1 - y);
+        const edgeFade = smoothStep(0, 12, edge);
+        const bottomRatio = y / h;
+        const row = rowStats[y];
+        const bottomHazeBand = bottomRatio > 0.80 && row.haze > w * 0.18 && row.strong < w * 0.16;
+
+        if (alpha < 16) alpha = 0;
+        else if (alpha < 46) alpha *= smoothStep(16, 46, alpha) * 0.55;
+        else if (alpha < 80 && bottomRatio > 0.86) alpha *= 0.55;
+        if (bottomHazeBand && alpha < 96) alpha = 0;
+
+        alpha *= edgeFade;
+        data[i + 3] = alpha < 12 ? 0 : Math.round(clamp(alpha, 0, 255));
+      }
+      ctx.putImageData(imageData, 0, 0);
+    }
+
+    function getAlphaRowStats(data, w, h) {
+      const rows = Array.from({ length: h }, () => ({ haze: 0, strong: 0 }));
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const alpha = data[(y * w + x) * 4 + 3];
+          if (alpha > 18 && alpha < 112) rows[y].haze++;
+          if (alpha >= 142) rows[y].strong++;
+        }
+      }
+      return rows;
+    }
+
+    function softenTransparentCanvasEdges(ctx, w, h) {
+      const imageData = ctx.getImageData(0, 0, w, h);
+      const data = imageData.data;
+      for (let i = 0; i < data.length; i += 4) {
+        const pixelIndex = i / 4;
+        const x = pixelIndex % w;
+        const y = Math.floor(pixelIndex / w);
+        const edge = Math.min(x, y, w - 1 - x, h - 1 - y);
+        const edgeFade = smoothStep(0, 8, edge);
+        data[i + 3] = Math.round(data[i + 3] * edgeFade);
+      }
+      ctx.putImageData(imageData, 0, 0);
+    }
+
+    function getTransparentWeightedCenterX(sourceCanvas, minX, minY, maxX, maxY) {
+      const w = sourceCanvas.width;
+      const ctx = sourceCanvas.getContext("2d", { willReadFrequently: true });
+      const data = ctx.getImageData(0, 0, sourceCanvas.width, sourceCanvas.height).data;
+      const lowerStart = Math.round(minY + (maxY - minY) * 0.52);
+      let sumX = 0;
+      let sum = 0;
+      for (let y = lowerStart; y <= maxY; y++) {
+        for (let x = minX; x <= maxX; x++) {
+          const alpha = data[(y * w + x) * 4 + 3] / 255;
+          if (alpha <= 0.12) continue;
+          sumX += x * alpha;
+          sum += alpha;
+        }
+      }
+      return sum > 0 ? sumX / sum : minX + (maxX - minX + 1) / 2;
+    }
+
+    function segmentPerson(sourceCanvas) {
+      return new Promise(async (resolve, reject) => {
+        if (!selfieSegmentation) {
+          reject(new Error("Selfie Segmentation is not ready."));
+          return;
+        }
+
+        pendingSegmentation = { resolve, reject, sourceCanvas };
+        try {
+          await selfieSegmentation.send({ image: sourceCanvas });
+        } catch (error) {
+          pendingSegmentation = null;
+          reject(error);
+        }
+      });
+    }
+
+    function buildPersonCutout(results, sourceCanvas) {
+      const w = sourceCanvas.width;
+      const h = sourceCanvas.height;
+
+      const maskCanvas = document.createElement("canvas");
+      maskCanvas.width = w;
+      maskCanvas.height = h;
+      const maskCtx = maskCanvas.getContext("2d", { willReadFrequently: true });
+      maskCtx.drawImage(results.segmentationMask, 0, 0, w, h);
+
+      const focusBox = findPrimaryPersonRegion(maskCanvas, w, h);
+      const sourceCtx = sourceCanvas.getContext("2d", { willReadFrequently: true });
+      const sourceData = sourceCtx.getImageData(0, 0, w, h);
+      const maskData = maskCtx.getImageData(0, 0, w, h);
+      const outData = sourceCtx.createImageData(w, h);
+      const alphaMap = new Float32Array(w * h);
+      const cleanedAlpha = new Float32Array(w * h);
+      const featheredAlpha = new Float32Array(w * h);
+
+      let minX = w, minY = h, maxX = 0, maxY = 0;
+      let found = false;
+
+      for (let i = 0; i < maskData.data.length; i += 4) {
+        const pixelIndex = i / 4;
+        const x = pixelIndex % w;
+        const y = Math.floor(pixelIndex / w);
+        const m = maskData.data[i];
+        const insideFocus = x >= focusBox.x0 && x <= focusBox.x1 && y >= focusBox.y0 && y <= focusBox.y1;
+        const focusH = Math.max(1, focusBox.y1 - focusBox.y0);
+        const upperPerson = y < focusBox.y0 + focusH * 0.38;
+        const edgeFade = getFocusEdgeFade(x, y, focusBox);
+        const alphaFactor = insideFocus
+          ? smoothStep(upperPerson ? 76 : 92, upperPerson ? 174 : 188, m) * edgeFade
+          : smoothStep(156, 218, m) * 0.08;
+        alphaMap[pixelIndex] = alphaFactor;
+      }
+
+      // MediaPipe mask is fast and local, but it often leaves tiny background islands.
+      // This cleanup keeps the main person region while softening hair/shoulder edges.
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const idx = y * w + x;
+          let support = 0;
+          let sum = 0;
+          let count = 0;
+          for (let oy = -1; oy <= 1; oy++) {
+            const ny = y + oy;
+            if (ny < 0 || ny >= h) continue;
+            for (let ox = -1; ox <= 1; ox++) {
+              const nx = x + ox;
+              if (nx < 0 || nx >= w) continue;
+              const a = alphaMap[ny * w + nx];
+              if (a > 0.42) support++;
+              sum += a;
+              count++;
+            }
+          }
+          let a = alphaMap[idx];
+          if (support <= 2) a = 0;
+          else if (support <= 4) a *= 0.45;
+          cleanedAlpha[idx] = Math.max(a, (sum / count) * 0.18);
+        }
+      }
+
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const idx = y * w + x;
+          let sum = 0;
+          let weight = 0;
+          for (let oy = -1; oy <= 1; oy++) {
+            const ny = y + oy;
+            if (ny < 0 || ny >= h) continue;
+            for (let ox = -1; ox <= 1; ox++) {
+              const nx = x + ox;
+              if (nx < 0 || nx >= w) continue;
+              const centerWeight = ox === 0 && oy === 0 ? 2.6 : 1;
+              sum += cleanedAlpha[ny * w + nx] * centerWeight;
+              weight += centerWeight;
+            }
+          }
+          const original = cleanedAlpha[idx];
+          const feather = sum / weight;
+          featheredAlpha[idx] = original > 0.82 ? Math.max(original, feather * 0.96) : feather;
+        }
+      }
+
+      for (let i = 0; i < maskData.data.length; i += 4) {
+        const pixelIndex = i / 4;
+        const x = pixelIndex % w;
+        const y = Math.floor(pixelIndex / w);
+        const alpha = Math.round(sourceData.data[i + 3] * clamp(featheredAlpha[pixelIndex], 0, 1));
+
+        outData.data[i] = sourceData.data[i];
+        outData.data[i + 1] = sourceData.data[i + 1];
+        outData.data[i + 2] = sourceData.data[i + 2];
+        outData.data[i + 3] = alpha < 14 ? 0 : alpha;
+
+        if (alpha > 42) {
+          if (x < minX) minX = x;
+          if (y < minY) minY = y;
+          if (x > maxX) maxX = x;
+          if (y > maxY) maxY = y;
+          found = true;
+        }
+      }
+
+      if (!found) {
+        minX = focusBox.x0; minY = focusBox.y0; maxX = focusBox.x1; maxY = focusBox.y1;
+      }
+
+      const boxW = Math.max(1, maxX - minX + 1);
+      const boxH = Math.max(1, maxY - minY + 1);
+      const padX = Math.round(boxW * 0.08);
+      const padTop = Math.round(boxH * 0.10);
+      const padBottom = Math.round(boxH * 0.06);
+
+      const cropX = clamp(minX - padX, 0, w - 1);
+      const cropY = clamp(minY - padTop, 0, h - 1);
+      const cropMaxX = clamp(maxX + padX, 0, w - 1);
+      const cropMaxY = clamp(maxY + padBottom, 0, h - 1);
+      const cropW = Math.max(1, cropMaxX - cropX + 1);
+      const cropH = Math.max(1, cropMaxY - cropY + 1);
+
+      const fullCutCanvas = document.createElement("canvas");
+      fullCutCanvas.width = w;
+      fullCutCanvas.height = h;
+      const fullCutCtx = fullCutCanvas.getContext("2d", { willReadFrequently: true });
+      fullCutCtx.putImageData(outData, 0, 0);
+
+      const cropCanvas = document.createElement("canvas");
+      cropCanvas.width = cropW;
+      cropCanvas.height = cropH;
+      const cropCtx = cropCanvas.getContext("2d", { willReadFrequently: true });
+      cropCtx.imageSmoothingEnabled = true;
+      cropCtx.imageSmoothingQuality = "high";
+      cropCtx.clearRect(0, 0, cropW, cropH);
+      cropCtx.drawImage(fullCutCanvas, cropX, cropY, cropW, cropH, 0, 0, cropW, cropH);
+
+      const bbox = {
+        x: minX - cropX,
+        y: minY - cropY,
+        width: boxW,
+        height: boxH,
+        footY: maxY - cropY,
+        centerX: getWeightedPersonCenterX(featheredAlpha, w, h, minX, minY, maxX, maxY) - cropX
+      };
+
+      return { canvas: cropCanvas, bbox, sourceSize: { width: w, height: h }, focusBox };
+    }
+
+    function getFocusEdgeFade(x, y, box) {
+      const edge = Math.min(x - box.x0, box.x1 - x, y - box.y0, box.y1 - y);
+      return clamp(smoothStep(0, 14, edge) * 0.34 + 0.66, 0, 1);
+    }
+
+    function getWeightedPersonCenterX(alphaMap, w, h, minX, minY, maxX, maxY) {
+      const lowerStart = Math.round(minY + (maxY - minY) * 0.52);
+      let sumX = 0;
+      let sum = 0;
+      for (let y = lowerStart; y <= maxY; y++) {
+        for (let x = minX; x <= maxX; x++) {
+          const weight = alphaMap[y * w + x];
+          if (weight <= 0.18) continue;
+          sumX += x * weight;
+          sum += weight;
+        }
+      }
+      return sum > 0 ? sumX / sum : minX + (maxX - minX + 1) / 2;
+    }
+
+    function findPrimaryPersonRegion(maskCanvas, w, h) {
+      const scale = Math.min(1, SMALL_MASK_MAX / Math.max(w, h));
+      const sw = Math.max(24, Math.round(w * scale));
+      const sh = Math.max(24, Math.round(h * scale));
+      const smallCanvas = document.createElement("canvas");
+      smallCanvas.width = sw;
+      smallCanvas.height = sh;
+      const sctx = smallCanvas.getContext("2d", { willReadFrequently: true });
+      sctx.drawImage(maskCanvas, 0, 0, sw, sh);
+      const sdata = sctx.getImageData(0, 0, sw, sh).data;
+      const binary = new Uint8Array(sw * sh);
+      for (let i = 0; i < sw * sh; i++) {
+        binary[i] = sdata[i * 4] > 122 ? 1 : 0;
+      }
+
+      const visited = new Uint8Array(sw * sh);
+      let best = null;
+      const queue = [];
+      const dirs = [1, -1, sw, -sw];
+
+      for (let i = 0; i < binary.length; i++) {
+        if (!binary[i] || visited[i]) continue;
+        visited[i] = 1;
+        queue.length = 0;
+        queue.push(i);
+        let area = 0;
+        let minX = sw, minY = sh, maxX = 0, maxY = 0;
+        let sumX = 0, sumY = 0;
+
+        while (queue.length) {
+          const idx = queue.pop();
+          const x = idx % sw;
+          const y = Math.floor(idx / sw);
+          area++;
+          sumX += x;
+          sumY += y;
+          if (x < minX) minX = x;
+          if (y < minY) minY = y;
+          if (x > maxX) maxX = x;
+          if (y > maxY) maxY = y;
+
+          // left
+          if (x > 0) {
+            const ni = idx - 1;
+            if (binary[ni] && !visited[ni]) { visited[ni] = 1; queue.push(ni); }
+          }
+          // right
+          if (x < sw - 1) {
+            const ni = idx + 1;
+            if (binary[ni] && !visited[ni]) { visited[ni] = 1; queue.push(ni); }
+          }
+          // up
+          if (y > 0) {
+            const ni = idx - sw;
+            if (binary[ni] && !visited[ni]) { visited[ni] = 1; queue.push(ni); }
+          }
+          // down
+          if (y < sh - 1) {
+            const ni = idx + sw;
+            if (binary[ni] && !visited[ni]) { visited[ni] = 1; queue.push(ni); }
+          }
+        }
+
+        const cx = sumX / area;
+        const cy = sumY / area;
+        const centerPenalty = Math.abs(cx / sw - 0.5);
+        const verticalWeight = 0.9 + (cy / sh) * 0.7;
+        const score = area * verticalWeight * (1.1 - Math.min(0.9, centerPenalty));
+        if (!best || score > best.score) {
+          best = { score, minX, minY, maxX, maxY };
+        }
+      }
+
+      if (!best) {
+        return { x0: 0, y0: 0, x1: w - 1, y1: h - 1 };
+      }
+
+      const fullMinX = Math.round(best.minX / scale);
+      const fullMinY = Math.round(best.minY / scale);
+      const fullMaxX = Math.round((best.maxX + 1) / scale);
+      const fullMaxY = Math.round((best.maxY + 1) / scale);
+      const bw = Math.max(1, fullMaxX - fullMinX);
+      const bh = Math.max(1, fullMaxY - fullMinY);
+      const padX = Math.round(bw * 0.22);
+      const padTop = Math.round(bh * 0.18);
+      const padBottom = Math.round(bh * 0.18);
+
+      return {
+        x0: clamp(fullMinX - padX, 0, w - 1),
+        y0: clamp(fullMinY - padTop, 0, h - 1),
+        x1: clamp(fullMaxX + padX, 0, w - 1),
+        y1: clamp(fullMaxY + padBottom, 0, h - 1)
+      };
+    }
+
+    function smoothStep(edge0, edge1, x) {
+      const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
+      return t * t * (3 - 2 * t);
+    }
+
+    function clamp(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function drawEmptyPersonPreview() {
+      const w = personPreviewCanvas.width;
+      const h = personPreviewCanvas.height;
+      personPreviewCtx.clearRect(0, 0, w, h);
+      personPreviewCtx.fillStyle = "rgba(255,255,255,.50)";
+      personPreviewCtx.fillRect(0, 0, w, h);
+      personPreviewCtx.fillStyle = "#737b8c";
+      personPreviewCtx.font = "700 15px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      personPreviewCtx.textAlign = "center";
+      personPreviewCtx.fillText("AI 인물 보정컷", w / 2, h / 2 - 8);
+      personPreviewCtx.font = "13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      personPreviewCtx.fillText("사진 업로드 후 생성됩니다", w / 2, h / 2 + 18);
+    }
+
+    function drawPersonPreview(cutCanvas) {
+      const frameW = 320;
+      const frameH = 420;
+      personPreviewCanvas.width = frameW;
+      personPreviewCanvas.height = frameH;
+      personPreviewCtx.clearRect(0, 0, frameW, frameH);
+
+      const fit = containRect(cutCanvas.width, cutCanvas.height, frameW - 24, frameH - 24);
+      personPreviewCtx.imageSmoothingEnabled = true;
+      personPreviewCtx.imageSmoothingQuality = "high";
+      personPreviewCtx.drawImage(cutCanvas, fit.x + 12, fit.y + 12, fit.w, fit.h);
+    }
+
+    function renderBackgrounds() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = backgrounds.filter((bg) => {
+        const cityOk = currentCity === "전체" || bg.city === currentCity;
+        const qOk = !q || `${bg.id} ${bg.nameKo} ${bg.city} ${bg.theme} ${bg.fitLabel}`.toLowerCase().includes(q);
+        const fitOk = !onlyRecommended || bg.fitGrade === "A";
+        return cityOk && qOk && fitOk;
+      });
+
+      backgroundGrid.innerHTML = "";
+      filtered.forEach((bg) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `bg-card ${selectedBg && selectedBg.id === bg.id ? "active" : ""}`;
+        card.innerHTML = `
+          <div class="thumb">
+            <span class="fit-badge fit-${bg.fitGrade.toLowerCase()}">${bg.fitLabel}</span>
+            <div class="thumb-fallback" style="display:none">${bg.id}<br>${bg.nameKo}</div>
+            <img src="${bg.image}" alt="${bg.nameKo}">
+          </div>
+          <div class="bg-info">
+            <div class="bg-name">${bg.nameKo}</div>
+            <div class="bg-sub">${bg.city} · ${bg.theme} · 적합도 ${bg.fitLabel}</div>
+          </div>
+        `;
+        const img = card.querySelector("img");
+        const fallback = card.querySelector(".thumb-fallback");
+        img.onerror = () => {
+          img.style.display = "none";
+          fallback.style.display = "grid";
+          fallback.innerHTML = `${bg.id}<br>${bg.nameKo}<br><span style="font-size:10px;color:#9d2139">파일 경로 불일치</span>`;
+        };
+        card.addEventListener("click", () => selectBackground(bg));
+        backgroundGrid.appendChild(card);
+      });
+    }
+
+    async function selectBackground(bg) {
+      selectedBg = bg;
+      renderSelectedBackgroundSummary(bg);
+      missingBgNote.classList.remove("show");
+      missingBgNote.textContent = "";
+      fitGuideNote.className = `fit-guide-note show fit-${bg.fitGrade.toLowerCase()}`;
+      fitGuideNote.innerHTML = `<strong>${bg.fitLabel} 배경</strong><br>${bg.fitReason}<br>${getFitDifficultyMessage(bg)}`;
+      renderBackgrounds();
+
+      const resolvedUrl = await resolveBackgroundUrl(bg);
+      if (!resolvedUrl) {
+        missingBgNote.classList.add("show");
+        missingBgNote.innerHTML = `배경 이미지 파일을 찾지 못했습니다.<br>우선 확인 경로: <strong>${bg.image}</strong><br>실제 파일명/확장자/폴더 위치가 다른지 확인하세요.`;
+      }
+
+      if (personCut) composeFinalImage();
+    }
+
+    function renderSelectedBackgroundSummary(bg) {
+      const score = bg.lastAutoPlacement ? `${bg.lastAutoPlacement.score}` : "대기";
+      const label = bg.lastAutoPlacement ? bg.lastAutoPlacement.label : "인물 업로드 후 계산";
+      const zoneLabel = bg.lastAutoPlacement && bg.lastAutoPlacement.zoneLabel ? bg.lastAutoPlacement.zoneLabel : "기본 후보";
+      selectedBackgroundText.innerHTML = `<strong>${bg.id} ${bg.nameKo}</strong><br>${bg.city} · ${bg.theme}<br>sceneType ${bg.sceneType} / ${bg.category}<br>ground ${bg.groundType} · lighting ${bg.lightingType}<br>배경 적합도: <strong>${bg.fitLabel}</strong><br>자동 배치: <strong>${label}</strong><br>자동 배치 점수: <strong>${score}</strong><br>추천 위치: ${zoneLabel}`;
+    }
+
+    function getFitDifficultyMessage(bg) {
+      if (bg.fitGrade === "C") return "이 배경은 자동합성 난이도가 높습니다. 수동 위치 조정이 필요할 수 있습니다.";
+      if (bg.fitGrade === "B") return "이 배경은 수동 미세조정 권장 대상입니다.";
+      return "자동 배치 적용됨. 필요하면 슬라이더로 미세조정하세요.";
+    }
+
+    async function composeFinalImage(showStatus = true) {
+      if (!personCut || !selectedBg) {
+        setStatus("합성을 위해 인물 사진과 배경이 모두 필요합니다.", "warn");
+        return;
+      }
+
+      if (showStatus) setStatus("최종 합성 이미지를 렌더링하고 있습니다...", "warn");
+
+      try {
+        resultCanvas.width = OUTPUT_W;
+        resultCanvas.height = OUTPUT_H;
+        resultCtx.clearRect(0, 0, OUTPUT_W, OUTPUT_H);
+
+        const bgImg = await getBackgroundImage(selectedBg);
+        if (bgImg) {
+          drawCoverImage(resultCtx, bgImg, 0, 0, OUTPUT_W, OUTPUT_H);
+        } else {
+          drawFallbackBackground(resultCtx, selectedBg);
+        }
+
+        drawSceneDepthOverlay(resultCtx, selectedBg);
+        drawPersonWithPlacement(resultCtx, personCut, selectedBg);
+        drawFinalVignette(resultCtx, selectedBg);
+
+        emptyResult.style.display = "none";
+        resultCanvas.style.display = "block";
+        downloadBtn.disabled = false;
+        composeBtn.disabled = false;
+        lastRendered = true;
+        if (showStatus) setStatus("합성 완료. 결과 미리보기와 다운로드 이미지는 같은 canvas입니다.", "ok");
+      } catch (error) {
+        console.error(error);
+        setStatus("합성 렌더링 중 오류가 발생했습니다. 배경 파일 경로와 assets/backgrounds 배포 상태를 확인하세요.", "danger");
+      }
+    }
+
+    async function getBackgroundImage(bg) {
+      const resolvedUrl = await resolveBackgroundUrl(bg);
+      const cacheKey = resolvedUrl || bg.image;
+      if (bgImageCache.has(cacheKey)) return bgImageCache.get(cacheKey);
+
+      if (!resolvedUrl) {
+        bgImageCache.set(cacheKey, null);
+        return null;
+      }
+
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          bgImageCache.set(cacheKey, img);
+          resolve(img);
+        };
+        img.onerror = () => {
+          console.warn("Background image failed after resolving:", resolvedUrl);
+          bgImageCache.set(cacheKey, null);
+          resolve(null);
+        };
+        img.src = resolvedUrl;
+      });
+    }
+
+    async function resolveBackgroundUrl(bg) {
+      if (bgResolvedUrlCache.has(bg.id)) return bgResolvedUrlCache.get(bg.id);
+
+      const candidates = getBackgroundCandidates(bg);
+      for (const candidate of candidates) {
+        const ok = await canLoadImage(candidate);
+        if (ok) {
+          bgResolvedUrlCache.set(bg.id, candidate);
+          bgMissingPathCache.delete(bg.id);
+          return candidate;
+        }
+      }
+
+      bgResolvedUrlCache.set(bg.id, null);
+      bgMissingPathCache.set(bg.id, candidates);
+      return null;
+    }
+
+    function getBackgroundCandidates(bg) {
+      const original = bg.image;
+      const slashIndex = original.lastIndexOf("/");
+      const dir = slashIndex >= 0 ? original.slice(0, slashIndex) : ".";
+      const dotIndex = original.lastIndexOf(".");
+      const baseNoExt = dotIndex > slashIndex ? original.slice(0, dotIndex) : original;
+      const exts = ["png", "jpg", "jpeg", "webp"];
+      const list = [original];
+
+      exts.forEach((ext) => {
+        list.push(`${baseNoExt}.${ext}`);
+        list.push(`${dir}/${bg.id}.${ext}`);
+      });
+
+      return [...new Set(list)];
+    }
+
+    function canLoadImage(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(true);
+        img.onerror = () => resolve(false);
+        img.src = src;
+      });
+    }
+
+    function drawCoverImage(ctx, img, x, y, w, h) {
+      const imgRatio = img.naturalWidth / img.naturalHeight;
+      const frameRatio = w / h;
+      let sx, sy, sw, sh;
+      if (imgRatio > frameRatio) {
+        sh = img.naturalHeight;
+        sw = sh * frameRatio;
+        sx = (img.naturalWidth - sw) / 2;
+        sy = 0;
+      } else {
+        sw = img.naturalWidth;
+        sh = sw / frameRatio;
+        sx = 0;
+        sy = (img.naturalHeight - sh) / 2;
+      }
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    }
+
+    function drawFallbackBackground(ctx, bg) {
+      const grad = ctx.createLinearGradient(0, 0, OUTPUT_W, OUTPUT_H);
+      if (bg.tone === "night") {
+        grad.addColorStop(0, "#11182a");
+        grad.addColorStop(.55, "#263a68");
+        grad.addColorStop(1, "#10131b");
+      } else if (bg.tone === "sunset") {
+        grad.addColorStop(0, "#f8b36c");
+        grad.addColorStop(.55, "#8f6dd8");
+        grad.addColorStop(1, "#27344f");
+      } else {
+        grad.addColorStop(0, "#cbe9ff");
+        grad.addColorStop(.55, "#f4f7ff");
+        grad.addColorStop(1, "#c8d8ec");
+      }
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, OUTPUT_W, OUTPUT_H);
+      ctx.fillStyle = "rgba(255,255,255,.72)";
+      ctx.font = "900 52px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(bg.id, OUTPUT_W / 2, OUTPUT_H * .42);
+      ctx.font = "800 42px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      ctx.fillText(bg.nameKo, OUTPUT_W / 2, OUTPUT_H * .47);
+      ctx.font = "500 28px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      ctx.fillText("배경 이미지 파일을 찾지 못했습니다", OUTPUT_W / 2, OUTPUT_H * .52);
+    }
+
+    function drawSceneDepthOverlay(ctx, bg) {
+      const ground = OUTPUT_H * bg.groundY;
+      const depthAlpha = bg.fitGrade === "C" ? 0.12 : bg.tone === "night" ? 0.24 : 0.10;
+      const groundGrad = ctx.createLinearGradient(0, ground - 260, 0, OUTPUT_H);
+      groundGrad.addColorStop(0, "rgba(0,0,0,0)");
+      groundGrad.addColorStop(1, `rgba(0,0,0,${depthAlpha})`);
+      ctx.fillStyle = groundGrad;
+      ctx.fillRect(0, ground - 260, OUTPUT_W, OUTPUT_H - ground + 260);
+
+      const personFocusGlow = ctx.createRadialGradient(OUTPUT_W * 0.5, ground - 220, 60, OUTPUT_W * 0.5, ground - 180, 520);
+      if (bg.tone === "night") {
+        personFocusGlow.addColorStop(0, "rgba(255,255,255,.06)");
+        personFocusGlow.addColorStop(1, "rgba(255,255,255,0)");
+      } else {
+        personFocusGlow.addColorStop(0, "rgba(255,255,255,.10)");
+        personFocusGlow.addColorStop(1, "rgba(255,255,255,0)");
+      }
+      ctx.fillStyle = personFocusGlow;
+      ctx.fillRect(0, 0, OUTPUT_W, OUTPUT_H);
+    }
+
+    function drawPersonWithPlacement(ctx, cut, bg) {
+      const userScale = Number(scaleRange.value) / 100;
+      const userX = Number(xRange.value);
+      const userY = Number(yRange.value);
+      const placement = getPlacementTuning(bg);
+
+      const visibleRatioY = clamp(cut.bbox.height / cut.canvas.height, 0.68, 0.98);
+      const visibleRatioX = clamp(cut.bbox.width / cut.canvas.width, 0.42, 0.92);
+      const maxVisible = placement.maxVisible || (bg.fitGrade === "C" ? 0.52 : bg.tone === "night" ? 0.54 : 0.60);
+      const minVisible = bg.fitGrade === "C" ? 0.34 : 0.36;
+      const targetVisibleH = clamp(OUTPUT_H * bg.defaultScale * placement.scale * userScale, OUTPUT_H * minVisible, OUTPUT_H * maxVisible);
+      const targetH = targetVisibleH / visibleRatioY;
+      const targetVisibleW = targetVisibleH * (cut.bbox.width / cut.bbox.height);
+      const targetW = Math.max(targetVisibleW / visibleRatioX, targetH * (cut.canvas.width / cut.canvas.height) * 0.96);
+      const groundRatio = placement.groundRatio || bg.groundY;
+      const groundY = OUTPUT_H * groundRatio + placement.groundOffset + userY;
+      const footRatioY = clamp(cut.bbox.footY / cut.canvas.height, .70, .995);
+      const footRatioX = clamp(cut.bbox.centerX / cut.canvas.width, .22, .78);
+      const anchorRatioX = placement.anchorX || clamp(bg.suggestedX + placement.xOffset, 0.18, 0.82);
+      const anchorX = OUTPUT_W * anchorRatioX;
+      const rawX = anchorX - targetW * footRatioX + userX;
+      const x = clamp(rawX, -targetW * .28, OUTPUT_W - targetW * .72);
+      const y = groundY - targetH * footRatioY;
+      const footX = x + targetW * footRatioX;
+      bg.lastAutoPlacement = scoreAutoPlacement(bg, placement, {
+        footXRatio: footX / OUTPUT_W,
+        footYRatio: groundY / OUTPUT_H,
+        visibleRatio: targetVisibleH / OUTPUT_H
+      });
+      renderSelectedBackgroundSummary(bg);
+
+      drawBackPlateGlow(ctx, x, y, targetW, targetH, bg);
+      drawContactShadow(ctx, footX, groundY, targetW, targetH, bg);
+      drawDirectionalCastShadow(ctx, cut.canvas, x, y, targetW, targetH, bg);
+      drawAmbientShadow(ctx, x, y, targetW, targetH, bg);
+      drawFeatherPass(ctx, cut.canvas, x, y, targetW, targetH, bg);
+
+      ctx.save();
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.filter = getPersonFilter(bg);
+      ctx.drawImage(cut.canvas, x, y, targetW, targetH);
+      ctx.restore();
+
+      drawRimLight(ctx, cut.canvas, x, y, targetW, targetH, bg);
+      drawSubtleGroundBlend(ctx, footX, groundY, targetW, targetH, bg);
+    }
+
+    function scoreAutoPlacement(bg, placement, result) {
+      let score = 72;
+      const reasons = [];
+      const zone = placement.zone;
+      const priority = zone ? zone.priority || 3 : null;
+      const avoidZones = (bg.placement && bg.placement.avoidZones) || [];
+      const collidesAvoid = avoidZones.some((avoid) => pointInZone(result.footXRatio, result.footYRatio, avoid));
+
+      if (priority === 1) { score += 15; reasons.push("priority1 placement"); }
+      else if (priority === 2) { score += 8; reasons.push("priority2 placement"); }
+      else if (zone) { score += 4; reasons.push("placement zone"); }
+      else { score -= 6; reasons.push("suggested fallback"); }
+
+      if (collidesAvoid) { score -= 40; reasons.push("avoid zone collision"); }
+      if (result.visibleRatio > (placement.maxVisible || 0.60) * 0.98) { score -= 10; reasons.push("large scale"); }
+      if (bg.fitGrade === "B") score -= 8;
+      if (bg.fitGrade === "C") score -= 24;
+      if (Math.abs(result.footXRatio - 0.5) < 0.04 && bg.sceneType && /waterside|cheonggyecheon|stream/.test(bg.sceneType)) score -= 12;
+      score = Math.round(clamp(score, 0, 100));
+
+      return {
+        score,
+        label: score >= 80 ? "자동 배치 성공" : score >= 60 ? "수동 미세조정 권장" : "자동합성 난이도 높음",
+        zoneLabel: zone ? (zone.label || `priority ${priority}`) : "suggestedX / groundY fallback",
+        reasons,
+        collidesAvoid
+      };
+    }
+
+    function getPlacementTuning(bg) {
+      const toneScale = bg.tone === "night" ? 0.98 : bg.tone === "indoor" ? 0.97 : 1;
+      const gradeScale = bg.fitGrade === "C" ? 0.90 : bg.fitGrade === "B" ? 0.96 : 1;
+      const placement = bg.placement || {};
+      const typeGuide = backgroundTypeScaleGuides[placement.type] || {};
+      const zone = getBestPlacementZone(bg);
+      return {
+        scale: (placement.scale || typeGuide.scale || 1) * toneScale * gradeScale,
+        groundOffset: placement.groundOffset || 0,
+        xOffset: placement.xOffset || 0,
+        anchorX: zone ? zone.x : null,
+        groundRatio: zone ? zone.y : null,
+        zone,
+        maxVisible: placement.maxVisible || typeGuide.maxVisible,
+        contactBoost: placement.contactBoost || 1
+      };
+    }
+
+    function getBestPlacementZone(bg) {
+      const zones = [...((bg.placement && bg.placement.placementZones) || [])].sort((a, b) => (a.priority || 99) - (b.priority || 99));
+      if (!zones.length) return null;
+      const avoidZones = (bg.placement && bg.placement.avoidZones) || [];
+      return zones.find((zone) => !avoidZones.some((avoid) => pointInZone(zone.x, zone.y, avoid))) || zones[0];
+    }
+
+    function pointInZone(x, y, zone) {
+      const left = zone.x - zone.w / 2;
+      const right = zone.x + zone.w / 2;
+      const top = zone.y - zone.h / 2;
+      const bottom = zone.y + zone.h / 2;
+      return x >= left && x <= right && y >= top && y <= bottom;
+    }
+
+    function drawBackPlateGlow(ctx, x, y, w, h, bg) {
+      ctx.save();
+      const alpha = bg.tone === "night" ? 0.12 : bg.tone === "indoor" ? 0.08 : 0.055;
+      const grad = ctx.createRadialGradient(x + w / 2, y + h * 0.40, 30, x + w / 2, y + h * 0.48, w * 0.75);
+      grad.addColorStop(0, bg.tone === "sunset" ? `rgba(255,214,176,${alpha})` : `rgba(255,255,255,${alpha})`);
+      grad.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(x - w * 0.25, y - h * 0.15, w * 1.5, h * 1.3);
+      ctx.restore();
+    }
+
+    function drawDirectionalCastShadow(ctx, img, x, y, w, h, bg) {
+      ctx.save();
+      const dir = bg.shadowDirection || 0.18;
+      const blurPx = Math.round(Math.max(w, h) * (bg.fitGrade === "C" ? 0.018 : 0.014));
+      const shadowAlpha = bg.tone === "night" ? 0.17 : bg.fitGrade === "C" ? 0.16 : 0.105;
+      const squash = bg.fitGrade === "C" ? 0.24 : 0.28;
+      ctx.globalAlpha = shadowAlpha;
+      ctx.globalCompositeOperation = "multiply";
+      ctx.filter = `brightness(0) saturate(0) blur(${blurPx}px)`;
+      ctx.translate(x + w * (0.50 + dir * 0.18), y + h * 0.92);
+      ctx.transform(1, 0, -dir * 0.75, squash, 0, 0);
+      ctx.drawImage(img, -w * 0.50, -h * 0.82, w * 1.10, h * 1.04);
+      ctx.restore();
+    }
+
+    function drawFeatherPass(ctx, img, x, y, w, h, bg) {
+      ctx.save();
+      ctx.globalAlpha = bg.fitGrade === "C" ? 0.095 : 0.065;
+      ctx.filter = `${getPersonFilter(bg)} blur(0.9px)`;
+      ctx.drawImage(img, x - 1, y - 1, w + 2, h + 2);
+      ctx.restore();
+    }
+
+    function drawRimLight(ctx, img, x, y, w, h, bg) {
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      ctx.globalAlpha = bg.tone === "night" ? 0.08 : 0.05;
+      ctx.filter = "brightness(1.25) blur(1.8px)";
+      ctx.drawImage(img, x - 2, y - 2, w + 4, h + 4);
+      ctx.restore();
+    }
+
+    function getPersonFilter(bg) {
+      const tone = bg.autoToneProfile || {};
+      const base = {
+        night: { brightness: -0.20, contrast: 0.08, saturation: -0.12, warmth: -0.02 },
+        sunset: { brightness: -0.10, contrast: 0.04, saturation: 0.02, warmth: 0.10 },
+        indoor: { brightness: -0.04, contrast: 0.04, saturation: -0.02, warmth: 0.03 },
+        day: { brightness: 0.00, contrast: 0.03, saturation: -0.01, warmth: 0.00 }
+      }[bg.lightingType || bg.tone] || { brightness: 0, contrast: 0.03, saturation: -0.01, warmth: 0 };
+      const brightness = clamp(1 + (tone.brightness ?? base.brightness), 0.68, 1.08);
+      const contrast = clamp(1 + (tone.contrast ?? base.contrast), 0.92, 1.16);
+      const saturation = clamp(1 + (tone.saturation ?? base.saturation), 0.76, 1.12);
+      const warmth = clamp(tone.warmth ?? base.warmth, -0.12, 0.16);
+      const sepia = Math.max(0, warmth);
+      const hue = warmth < 0 ? ` hue-rotate(${Math.round(warmth * 42)}deg)` : "";
+      return `brightness(${brightness.toFixed(2)}) contrast(${contrast.toFixed(2)}) saturate(${saturation.toFixed(2)}) sepia(${sepia.toFixed(2)})${hue}`;
+    }
+
+    function drawContactShadow(ctx, footX, groundY, targetW, targetH, bg) {
+      ctx.save();
+      const contactBoost = getPlacementTuning(bg).contactBoost;
+      const shadow = bg.shadowProfile || {};
+      const shadowW = clamp(targetW * (shadow.scaleX || (bg.fitGrade === "C" ? .82 : .62)) * contactBoost, 160, 620);
+      const shadowH = clamp(targetH * (shadow.scaleY || (bg.fitGrade === "C" ? .046 : .036)) * 0.12, 22, 78);
+      const alpha = (shadow.opacity || (bg.tone === "night" ? .38 : bg.fitGrade === "C" ? .32 : .24)) * contactBoost;
+      const grad = ctx.createRadialGradient(footX, groundY, 4, footX, groundY, shadowW / 2);
+      grad.addColorStop(0, `rgba(0,0,0,${alpha})`);
+      grad.addColorStop(.55, `rgba(0,0,0,${alpha * .50})`);
+      grad.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.ellipse(footX + (shadow.offsetX || 0), groundY + (shadow.offsetY || shadowH * .18), shadowW / 2, shadowH, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawAmbientShadow(ctx, x, y, w, h, bg) {
+      ctx.save();
+      const alpha = bg.tone === "night" ? .14 : bg.tone === "indoor" ? .08 : .065;
+      const grad = ctx.createLinearGradient(0, y + h * .14, 0, y + h);
+      grad.addColorStop(0, "rgba(0,0,0,0)");
+      grad.addColorStop(1, `rgba(0,0,0,${alpha})`);
+      ctx.fillStyle = grad;
+      ctx.fillRect(x - w * .10, y, w * 1.20, h);
+      ctx.restore();
+    }
+
+    function drawSubtleGroundBlend(ctx, footX, groundY, targetW, targetH, bg) {
+      ctx.save();
+      ctx.globalCompositeOperation = "multiply";
+      ctx.globalAlpha = bg.tone === "night" ? .18 : .10;
+      const blendW = clamp(targetW * .54, 130, 430);
+      const blendH = clamp(targetH * .028, 18, 56);
+      const grad = ctx.createRadialGradient(footX, groundY, 0, footX, groundY, blendW / 2);
+      grad.addColorStop(0, "rgba(40,40,40,.45)");
+      grad.addColorStop(1, "rgba(40,40,40,0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.ellipse(footX, groundY + 4, blendW / 2, blendH, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawFinalVignette(ctx, bg) {
+      ctx.save();
+      const grad = ctx.createRadialGradient(OUTPUT_W / 2, OUTPUT_H * .46, OUTPUT_W * .26, OUTPUT_W / 2, OUTPUT_H * .50, OUTPUT_W * .78);
+      grad.addColorStop(0, "rgba(0,0,0,0)");
+      grad.addColorStop(1, bg.tone === "night" ? "rgba(0,0,0,.26)" : "rgba(0,0,0,.10)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, OUTPUT_W, OUTPUT_H);
+      ctx.restore();
+    }
+
+    function containRect(srcW, srcH, frameW, frameH) {
+      const scale = Math.min(frameW / srcW, frameH / srcH);
+      const w = srcW * scale;
+      const h = srcH * scale;
+      return {
+        x: (frameW - w) / 2,
+        y: (frameH - h) / 2,
+        w,
+        h
+      };
+    }
+
+    function downloadFinalPNG() {
+      if (!lastRendered) {
+        setStatus("먼저 합성 결과를 렌더링하세요.", "warn");
+        return;
+      }
+
+      resultCanvas.toBlob((blob) => {
+        if (!blob) {
+          setStatus("PNG 생성에 실패했습니다. 브라우저 권한 또는 이미지 로딩 상태를 확인한 뒤 다시 시도하세요.", "danger");
+          return;
+        }
+        const a = document.createElement("a");
+        const url = URL.createObjectURL(blob);
+        const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
+        a.href = url;
+        a.download = `snapplanet_${selectedBg.id}_v9_3_${stamp}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        setStatus("최종 PNG 다운로드를 시작했습니다. 다운로드 폴더를 확인하세요.", "ok");
+      }, "image/png", 1);
+    }
+  </script>
+</body>
+</html>
