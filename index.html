@@ -688,13 +688,14 @@
           </div>
           <div class="panel-body">
             <div class="toolbar">
-              <div class="tabs" role="tablist" aria-label="도시 필터">
+              <div class="tabs" role="tablist" aria-label="배경 적합도 필터">
                 <button class="tab-btn active" data-city="전체" type="button">전체</button>
-                <button class="tab-btn" data-city="서울" type="button">서울</button>
-                <button class="tab-btn" data-city="부산" type="button">부산</button>
+                <button class="tab-btn" data-city="추천" type="button">추천</button>
+                <button class="tab-btn" data-city="주의" type="button">주의</button>
+                <button class="tab-btn" data-city="비추천" type="button">비추천</button>
               </div>
               <div class="toolbar-right">
-                <input id="searchInput" class="search" type="search" placeholder="배경 검색: 경복궁, 청계천, 해운대..." />
+                <input id="searchInput" class="search" type="search" placeholder="배경 검색: 부남해변, 별방진, 청라언덕..." />
                 <label class="toggle-pill"><input id="recommendedOnly" type="checkbox" /> 추천 배경만 보기</label>
               </div>
             </div>
@@ -768,147 +769,342 @@
     const STATIC_PAGES_DEMO = true;
 
     const backgrounds = [
-      { id: "BG-001", nameKo: "가로수길 낮", city: "서울", theme: "도심거리", image: "assets/backgrounds/seoul/BG-001 가로수길 낮.png", groundY: 0.86, defaultScale: 0.58, suggestedX: 0.52, tone: "day" },
-      { id: "BG-002", nameKo: "가로수길 밤", city: "서울", theme: "도심야경", image: "assets/backgrounds/seoul/BG-002 가로수길 밤.png", groundY: 0.86, defaultScale: 0.56, suggestedX: 0.48, tone: "night" },
-      { id: "BG-003", nameKo: "가로수길 골목", city: "서울", theme: "골목거리", image: "assets/backgrounds/seoul/BG-003 가로수길 골목.png", groundY: 0.87, defaultScale: 0.60, suggestedX: 0.50, tone: "day" },
-      { id: "BG-004", nameKo: "경복궁 낮", city: "서울", theme: "궁궐", image: "assets/backgrounds/seoul/BG-004 경복궁 낮.png", groundY: 0.84, defaultScale: 0.52, suggestedX: 0.50, tone: "day" },
-      { id: "BG-005", nameKo: "경복궁 밤", city: "서울", theme: "궁궐야경", image: "assets/backgrounds/seoul/BG-005 경복궁 밤.png", groundY: 0.84, defaultScale: 0.50, suggestedX: 0.48, tone: "night" },
-      { id: "BG-006", nameKo: "남대문", city: "서울", theme: "역사도심", image: "assets/backgrounds/seoul/BG-006 남대문.png", groundY: 0.85, defaultScale: 0.52, suggestedX: 0.53, tone: "day" },
-      { id: "BG-007", nameKo: "남대문시장", city: "서울", theme: "시장거리", image: "assets/backgrounds/seoul/BG-007 남대문시장.png", groundY: 0.88, defaultScale: 0.60, suggestedX: 0.50, tone: "day" },
-      { id: "BG-008", nameKo: "동대문 야경", city: "서울", theme: "도심야경", image: "assets/backgrounds/seoul/BG-008 동대문 야경.png", groundY: 0.83, defaultScale: 0.48, suggestedX: 0.48, tone: "night" },
-      { id: "BG-009", nameKo: "롯데월드 실내", city: "서울", theme: "실내테마파크", image: "assets/backgrounds/seoul/BG-009 롯데월드 실내.png", groundY: 0.87, defaultScale: 0.60, suggestedX: 0.52, tone: "indoor" },
-      { id: "BG-010", nameKo: "롯데월드 야경", city: "서울", theme: "테마파크야경", image: "assets/backgrounds/seoul/BG-010 롯데월드 야경.png", groundY: 0.84, defaultScale: 0.50, suggestedX: 0.50, tone: "night" },
-      { id: "BG-011", nameKo: "롯데월드 전경", city: "서울", theme: "전경", image: "assets/backgrounds/seoul/BG-011 롯데월드 전경.png", groundY: 0.86, defaultScale: 0.52, suggestedX: 0.48, tone: "day" },
-      { id: "BG-012", nameKo: "명동 쇼핑거리 1", city: "서울", theme: "쇼핑거리", image: "assets/backgrounds/seoul/BG-012 명동 쇼핑거리 1.jpg", groundY: 0.88, defaultScale: 0.62, suggestedX: 0.50, tone: "day" },
-      { id: "BG-013", nameKo: "명동 쇼핑거리 2", city: "서울", theme: "쇼핑거리", image: "assets/backgrounds/seoul/BG-013 명동 쇼핑거리 2.jpg", groundY: 0.88, defaultScale: 0.62, suggestedX: 0.52, tone: "day" },
-      { id: "BG-014", nameKo: "명동 쇼핑거리 3", city: "서울", theme: "쇼핑거리", image: "assets/backgrounds/seoul/BG-014 명동 쇼핑거리 3.jpg", groundY: 0.88, defaultScale: 0.60, suggestedX: 0.50, tone: "day" },
-      { id: "BG-015", nameKo: "명동 롯데백화점 야경", city: "서울", theme: "쇼핑야경", image: "assets/backgrounds/seoul/BG-015 명동 롯데백화점 야경.jpg", groundY: 0.86, defaultScale: 0.55, suggestedX: 0.49, tone: "night" },
-      { id: "BG-016", nameKo: "서울타워 노을 전경", city: "서울", theme: "전망노을", image: "assets/backgrounds/seoul/BG-016 서울타워 노을 전경.png", groundY: 0.83, defaultScale: 0.47, suggestedX: 0.52, tone: "sunset" },
-      { id: "BG-017", nameKo: "서울타워 야경 1", city: "서울", theme: "전망야경", image: "assets/backgrounds/seoul/BG-017 서울타워 야경 1.png", groundY: 0.82, defaultScale: 0.46, suggestedX: 0.48, tone: "night" },
-      { id: "BG-018", nameKo: "서울타워 야경 2", city: "서울", theme: "전망야경", image: "assets/backgrounds/seoul/BG-018 서울타워 야경 2.png", groundY: 0.82, defaultScale: 0.46, suggestedX: 0.52, tone: "night" },
-      { id: "BG-019", nameKo: "청계천 야경 1", city: "서울", theme: "도심수변", image: "assets/backgrounds/seoul/BG-019 청계천 야경 1.png", groundY: 0.84, defaultScale: 0.56, suggestedX: 0.50, tone: "night" },
-      { id: "BG-020", nameKo: "청계천 야경 2", city: "서울", theme: "도심수변", image: "assets/backgrounds/seoul/BG-020 청계천 야경 2.png", groundY: 0.84, defaultScale: 0.56, suggestedX: 0.52, tone: "night" },
-      { id: "BG-021", nameKo: "청계천 야경 3", city: "서울", theme: "도심수변", image: "assets/backgrounds/seoul/BG-021 청계천 야경 3.png", groundY: 0.84, defaultScale: 0.56, suggestedX: 0.48, tone: "night" },
-      { id: "BG-022", nameKo: "낙동강 하구언 일몰", city: "부산", theme: "수변일몰", image: "assets/backgrounds/busan/BG-022 낙동강 하구언 일몰.jpg", groundY: 0.84, defaultScale: 0.50, suggestedX: 0.52, tone: "sunset" },
-      { id: "BG-023", nameKo: "광안대교 야경 1", city: "부산", theme: "해안야경", image: "assets/backgrounds/busan/BG-023 광안대교 야경 1.jpg", groundY: 0.83, defaultScale: 0.48, suggestedX: 0.50, tone: "night" },
-      { id: "BG-024", nameKo: "광안대교 수영강 방향 1", city: "부산", theme: "수변도시", image: "assets/backgrounds/busan/BG-024 광안대교 수영강 방향 1.jpg", groundY: 0.84, defaultScale: 0.50, suggestedX: 0.50, tone: "day" },
-      { id: "BG-025", nameKo: "광안대교 수영강 방향 1", city: "부산", theme: "수변도시", image: "assets/backgrounds/busan/BG-025 광안대교 수영강 방향 1.jpg", groundY: 0.84, defaultScale: 0.50, suggestedX: 0.52, tone: "day" },
-      { id: "BG-026", nameKo: "BIFF 거리", city: "부산", theme: "영화거리", image: "assets/backgrounds/busan/BG-026 BIFF 거리.jpg", groundY: 0.88, defaultScale: 0.62, suggestedX: 0.50, tone: "day" },
-      { id: "BG-027", nameKo: "광복로 패션거리", city: "부산", theme: "쇼핑거리", image: "assets/backgrounds/busan/BG-027 광복로 패션거리.jpg", groundY: 0.88, defaultScale: 0.62, suggestedX: 0.50, tone: "day" },
-      { id: "BG-028", nameKo: "신세계 센텀시티", city: "부산", theme: "쇼핑실내", image: "assets/backgrounds/busan/BG-028 신세계 센텀시티.jpg", groundY: 0.87, defaultScale: 0.58, suggestedX: 0.52, tone: "indoor" },
-      { id: "BG-029", nameKo: "부산영화촬영 스튜디오", city: "부산", theme: "콘텐츠체험", image: "assets/backgrounds/busan/BG-029 부산영화촬영 스튜디오.jpg", groundY: 0.87, defaultScale: 0.60, suggestedX: 0.48, tone: "indoor" },
-      { id: "BG-030", nameKo: "요트경기장", city: "부산", theme: "마리나", image: "assets/backgrounds/busan/BG-030 요트경기장.jpg", groundY: 0.85, defaultScale: 0.53, suggestedX: 0.52, tone: "day" },
-      { id: "BG-031", nameKo: "자갈치시장", city: "부산", theme: "시장거리", image: "assets/backgrounds/busan/BG-031 자갈치시장.jpg", groundY: 0.88, defaultScale: 0.62, suggestedX: 0.50, tone: "day" },
-      { id: "BG-032", nameKo: "해운대해수욕장", city: "부산", theme: "해변", image: "assets/backgrounds/busan/BG-032 해운대해수욕장.jpg", groundY: 0.86, defaultScale: 0.56, suggestedX: 0.50, tone: "day" }
-    ];
+      {
+            "id": "BG-001",
+            "nameKo": "부남해변",
+            "city": "지역 미확인",
+            "region": "지역 미확인",
+            "theme": "해변",
+            "image": "assets/backgrounds/places/bunamhaebyeon_002.jpg",
+            "groundY": 0.86,
+            "defaultScale": 0.56,
+            "suggestedX": 0.5,
+            "tone": "day"
+      },
+      {
+            "id": "BG-002",
+            "nameKo": "별방진",
+            "city": "지역 미확인",
+            "region": "지역 미확인",
+            "theme": "역사유적",
+            "image": "assets/backgrounds/places/byeolbangjin_002.jpg",
+            "groundY": 0.86,
+            "defaultScale": 0.56,
+            "suggestedX": 0.5,
+            "tone": "day"
+      },
+      {
+            "id": "BG-003",
+            "nameKo": "청라언덕",
+            "city": "지역 미확인",
+            "region": "지역 미확인",
+            "theme": "언덕길",
+            "image": "assets/backgrounds/places/cheongla-eondeog_005.jpg",
+            "groundY": 0.86,
+            "defaultScale": 0.56,
+            "suggestedX": 0.5,
+            "tone": "day"
+      },
+      {
+            "id": "BG-004",
+            "nameKo": "청라호수공원",
+            "city": "지역 미확인",
+            "region": "지역 미확인",
+            "theme": "공원",
+            "image": "assets/backgrounds/places/cheonglahosugong-won_002.jpg",
+            "groundY": 0.86,
+            "defaultScale": 0.56,
+            "suggestedX": 0.5,
+            "tone": "day"
+      },
+      {
+            "id": "BG-005",
+            "nameKo": "가림성 느티나무",
+            "city": "지역 미확인",
+            "region": "지역 미확인",
+            "theme": "나무명소",
+            "image": "assets/backgrounds/places/galimseong neutinamu.jpg",
+            "groundY": 0.86,
+            "defaultScale": 0.56,
+            "suggestedX": 0.5,
+            "tone": "day"
+      },
+      {
+            "id": "BG-006",
+            "nameKo": "가산수피아 1",
+            "city": "지역 미확인",
+            "region": "지역 미확인",
+            "theme": "수목원",
+            "image": "assets/backgrounds/places/gasansupia_007.jpg",
+            "groundY": 0.86,
+            "defaultScale": 0.56,
+            "suggestedX": 0.5,
+            "tone": "day"
+      },
+      {
+            "id": "BG-007",
+            "nameKo": "가산수피아 2",
+            "city": "지역 미확인",
+            "region": "지역 미확인",
+            "theme": "수목원",
+            "image": "assets/backgrounds/places/gasansupia_012.jpg",
+            "groundY": 0.86,
+            "defaultScale": 0.56,
+            "suggestedX": 0.5,
+            "tone": "day"
+      },
+      {
+            "id": "BG-008",
+            "nameKo": "고모산성 1",
+            "city": "지역 미확인",
+            "region": "지역 미확인",
+            "theme": "산성",
+            "image": "assets/backgrounds/places/gomosanseong_009.jpg",
+            "groundY": 0.86,
+            "defaultScale": 0.56,
+            "suggestedX": 0.5,
+            "tone": "day"
+      },
+      {
+            "id": "BG-009",
+            "nameKo": "고모산성 2",
+            "city": "지역 미확인",
+            "region": "지역 미확인",
+            "theme": "산성",
+            "image": "assets/backgrounds/places/gomosanseong_017.jpg",
+            "groundY": 0.86,
+            "defaultScale": 0.56,
+            "suggestedX": 0.5,
+            "tone": "day"
+      },
+      {
+            "id": "BG-010",
+            "nameKo": "공세리성당",
+            "city": "지역 미확인",
+            "region": "지역 미확인",
+            "theme": "성당",
+            "image": "assets/backgrounds/places/gongseliseongdang_004.jpg",
+            "groundY": 0.86,
+            "defaultScale": 0.56,
+            "suggestedX": 0.5,
+            "tone": "day"
+      },
+      {
+            "id": "BG-011",
+            "nameKo": "관음사",
+            "city": "지역 미확인",
+            "region": "지역 미확인",
+            "theme": "사찰",
+            "image": "assets/backgrounds/places/gwan-eumsa_008.jpg",
+            "groundY": 0.86,
+            "defaultScale": 0.56,
+            "suggestedX": 0.5,
+            "tone": "day"
+      },
+      {
+            "id": "BG-012",
+            "nameKo": "광한루원",
+            "city": "지역 미확인",
+            "region": "지역 미확인",
+            "theme": "전통정원",
+            "image": "assets/backgrounds/places/gwanghanluwon_008.jpg",
+            "groundY": 0.86,
+            "defaultScale": 0.56,
+            "suggestedX": 0.5,
+            "tone": "day"
+      },
+      {
+            "id": "BG-013",
+            "nameKo": "한국의집",
+            "city": "지역 미확인",
+            "region": "지역 미확인",
+            "theme": "전통공간",
+            "image": "assets/backgrounds/places/hangug-uijib_026.jpg",
+            "groundY": 0.86,
+            "defaultScale": 0.56,
+            "suggestedX": 0.5,
+            "tone": "day"
+      },
+      {
+            "id": "BG-014",
+            "nameKo": "락고재",
+            "city": "지역 미확인",
+            "region": "지역 미확인",
+            "theme": "한옥",
+            "image": "assets/backgrounds/places/laggojae_006.jpg",
+            "groundY": 0.86,
+            "defaultScale": 0.56,
+            "suggestedX": 0.5,
+            "tone": "day"
+      },
+      {
+            "id": "BG-015",
+            "nameKo": "만휴정",
+            "city": "지역 미확인",
+            "region": "지역 미확인",
+            "theme": "정자",
+            "image": "assets/backgrounds/places/manhyujeong_009.jpg",
+            "groundY": 0.86,
+            "defaultScale": 0.56,
+            "suggestedX": 0.5,
+            "tone": "day"
+      },
+      {
+            "id": "BG-016",
+            "nameKo": "몰운대",
+            "city": "지역 미확인",
+            "region": "지역 미확인",
+            "theme": "해안전망",
+            "image": "assets/backgrounds/places/mol-undae_010.jpg",
+            "groundY": 0.86,
+            "defaultScale": 0.56,
+            "suggestedX": 0.5,
+            "tone": "day"
+      },
+      {
+            "id": "BG-017",
+            "nameKo": "문경 선유동계곡",
+            "city": "지역 미확인",
+            "region": "지역 미확인",
+            "theme": "계곡",
+            "image": "assets/backgrounds/places/mungyeongseon-yudong-gyegog_013.jpg",
+            "groundY": 0.86,
+            "defaultScale": 0.56,
+            "suggestedX": 0.5,
+            "tone": "day"
+      },
+      {
+            "id": "BG-018",
+            "nameKo": "명옥헌 원림",
+            "city": "지역 미확인",
+            "region": "지역 미확인",
+            "theme": "전통정원",
+            "image": "assets/backgrounds/places/myeong-ogheon wonlim_022.jpg",
+            "groundY": 0.86,
+            "defaultScale": 0.56,
+            "suggestedX": 0.5,
+            "tone": "day"
+      },
+      {
+            "id": "BG-019",
+            "nameKo": "낙산사",
+            "city": "지역 미확인",
+            "region": "지역 미확인",
+            "theme": "사찰",
+            "image": "assets/backgrounds/places/nagsansa_005.jpg",
+            "groundY": 0.86,
+            "defaultScale": 0.56,
+            "suggestedX": 0.5,
+            "tone": "day"
+      },
+      {
+            "id": "BG-020",
+            "nameKo": "소호동동다리",
+            "city": "지역 미확인",
+            "region": "지역 미확인",
+            "theme": "수변다리",
+            "image": "assets/backgrounds/places/sohodongdongdali_010.jpg",
+            "groundY": 0.86,
+            "defaultScale": 0.56,
+            "suggestedX": 0.5,
+            "tone": "day"
+      },
+      {
+            "id": "BG-021",
+            "nameKo": "순천 낙안읍성",
+            "city": "지역 미확인",
+            "region": "지역 미확인",
+            "theme": "읍성",
+            "image": "assets/backgrounds/places/suncheonnag-an-eubseong_009.jpg",
+            "groundY": 0.86,
+            "defaultScale": 0.56,
+            "suggestedX": 0.5,
+            "tone": "day"
+      },
+      {
+            "id": "BG-022",
+            "nameKo": "웨이브아트센터",
+            "city": "지역 미확인",
+            "region": "지역 미확인",
+            "theme": "문화공간",
+            "image": "assets/backgrounds/places/weibeuateusenteo_002.jpg",
+            "groundY": 0.86,
+            "defaultScale": 0.56,
+            "suggestedX": 0.5,
+            "tone": "day"
+      }
+];
 
     const backgroundProfiles = {
-      "BG-001": { fitGrade: "A", fitLabel: "추천", fitReason: "거리 원근과 바닥선이 분명해서 인물 합성에 유리합니다.", shadowDirection: 0.22, perspectiveSoftness: 1.0 },
-      "BG-002": { fitGrade: "B", fitLabel: "주의", fitReason: "야간 조명 차이가 있어 톤 보정이 조금 더 필요합니다.", shadowDirection: 0.20, perspectiveSoftness: 1.06 },
-      "BG-003": { fitGrade: "A", fitLabel: "추천", fitReason: "골목 바닥선과 인물 설 위치가 비교적 명확합니다.", shadowDirection: 0.18, perspectiveSoftness: 1.0 },
-      "BG-004": { fitGrade: "A", fitLabel: "추천", fitReason: "넓은 전경과 바닥면이 안정적입니다.", shadowDirection: 0.16, perspectiveSoftness: 0.96 },
-      "BG-005": { fitGrade: "B", fitLabel: "주의", fitReason: "궁궐 야경 특성상 인물 톤을 어둡게 맞춰야 자연스럽습니다.", shadowDirection: 0.18, perspectiveSoftness: 1.06 },
-      "BG-006": { fitGrade: "A", fitLabel: "추천", fitReason: "정면형 관광지 컷이라 인물 배치가 쉽습니다.", shadowDirection: 0.16, perspectiveSoftness: 0.98 },
-      "BG-007": { fitGrade: "A", fitLabel: "추천", fitReason: "시장 거리형 배경이라 현장감이 잘 살아납니다.", shadowDirection: 0.20, perspectiveSoftness: 1.0 },
-      "BG-008": { fitGrade: "B", fitLabel: "주의", fitReason: "야경과 반사광 때문에 입체감 보정이 더 필요합니다.", shadowDirection: 0.22, perspectiveSoftness: 1.08 },
-      "BG-009": { fitGrade: "A", fitLabel: "추천", fitReason: "실내 바닥과 공간감이 비교적 잘 드러납니다.", shadowDirection: 0.14, perspectiveSoftness: 0.94 },
-      "BG-010": { fitGrade: "B", fitLabel: "주의", fitReason: "야간 테마파크 조명이 강해 인물 톤 차이가 날 수 있습니다.", shadowDirection: 0.24, perspectiveSoftness: 1.06 },
-      "BG-011": { fitGrade: "B", fitLabel: "주의", fitReason: "전경형 사진이라 인물 위치를 잘 잡아야 합니다.", shadowDirection: 0.20, perspectiveSoftness: 1.02 },
-      "BG-012": { fitGrade: "A", fitLabel: "추천", fitReason: "쇼핑거리 보행면이 명확해 합성 안정성이 좋습니다.", shadowDirection: 0.18, perspectiveSoftness: 1.0 },
-      "BG-013": { fitGrade: "A", fitLabel: "추천", fitReason: "중앙 보행 공간이 넓어 인물 합성에 적합합니다.", shadowDirection: 0.18, perspectiveSoftness: 1.0 },
-      "BG-014": { fitGrade: "A", fitLabel: "추천", fitReason: "거리형 배경이라 사람이 서 있는 느낌을 주기 좋습니다.", shadowDirection: 0.18, perspectiveSoftness: 1.0 },
-      "BG-015": { fitGrade: "B", fitLabel: "주의", fitReason: "야경과 쇼윈도 광원이 섞여 톤 조정이 필요합니다.", shadowDirection: 0.22, perspectiveSoftness: 1.06 },
-      "BG-016": { fitGrade: "B", fitLabel: "주의", fitReason: "노을 배경은 인물 색온도 보정이 중요합니다.", shadowDirection: 0.16, perspectiveSoftness: 1.02 },
-      "BG-017": { fitGrade: "B", fitLabel: "주의", fitReason: "전망 야경은 배경이 멀어 입체감이 약해질 수 있습니다.", shadowDirection: 0.24, perspectiveSoftness: 1.08 },
-      "BG-018": { fitGrade: "B", fitLabel: "주의", fitReason: "전망 야경 특성상 인물 컷이 살짝 떠 보일 수 있습니다.", shadowDirection: 0.24, perspectiveSoftness: 1.08 },
-      "BG-019": { fitGrade: "A", fitLabel: "추천", fitReason: "산책로형 수변 배경으로 인물 접지감을 만들기 좋습니다.", shadowDirection: 0.18, perspectiveSoftness: 1.02 },
-      "BG-020": { fitGrade: "A", fitLabel: "추천", fitReason: "바닥면과 수변 구조가 안정적입니다.", shadowDirection: 0.18, perspectiveSoftness: 1.02 },
-      "BG-021": { fitGrade: "A", fitLabel: "추천", fitReason: "보행 동선이 분명해 자연스러운 합성이 가능합니다.", shadowDirection: 0.18, perspectiveSoftness: 1.02 },
-      "BG-022": { fitGrade: "B", fitLabel: "주의", fitReason: "일몰광 때문에 따뜻한 색 보정이 필요합니다.", shadowDirection: 0.20, perspectiveSoftness: 1.04 },
-      "BG-023": { fitGrade: "A", fitLabel: "추천", fitReason: "해안 야경 배경으로 접지 그림자와 분위기 표현이 용이합니다.", shadowDirection: 0.20, perspectiveSoftness: 1.06 },
-      "BG-024": { fitGrade: "A", fitLabel: "추천", fitReason: "수변 도시 배경이라 인물 배치가 비교적 자연스럽습니다.", shadowDirection: 0.18, perspectiveSoftness: 1.0 },
-      "BG-025": { fitGrade: "A", fitLabel: "추천", fitReason: "수변 바닥면이 잘 보이는 컷입니다.", shadowDirection: 0.18, perspectiveSoftness: 1.0 },
-      "BG-026": { fitGrade: "C", fitLabel: "비추천", fitReason: "바닥 클로즈업/하향 시점 배경이라 인물을 세우면 스티커 느낌이 강해질 수 있습니다.", shadowDirection: 0.10, perspectiveSoftness: 1.18 },
-      "BG-027": { fitGrade: "A", fitLabel: "추천", fitReason: "거리형 패션거리 배경으로 인물 합성이 잘 맞습니다.", shadowDirection: 0.18, perspectiveSoftness: 1.0 },
-      "BG-028": { fitGrade: "A", fitLabel: "추천", fitReason: "실내 공간감과 바닥면이 상대적으로 명확합니다.", shadowDirection: 0.14, perspectiveSoftness: 0.94 },
-      "BG-029": { fitGrade: "B", fitLabel: "주의", fitReason: "실내 촬영장은 조명 방향이 독특해 추가 보정이 필요할 수 있습니다.", shadowDirection: 0.12, perspectiveSoftness: 0.96 },
-      "BG-030": { fitGrade: "A", fitLabel: "추천", fitReason: "마리나 배경의 바닥선이 비교적 안정적입니다.", shadowDirection: 0.18, perspectiveSoftness: 1.0 },
-      "BG-031": { fitGrade: "A", fitLabel: "추천", fitReason: "시장형 거리 배경으로 현장감이 좋습니다.", shadowDirection: 0.18, perspectiveSoftness: 1.0 },
-      "BG-032": { fitGrade: "A", fitLabel: "추천", fitReason: "해변 배경은 사람 합성에 가장 무난한 편입니다.", shadowDirection: 0.14, perspectiveSoftness: 0.98 }
+      "BG-001": { fitGrade: "A", fitLabel: "추천", fitReason: "해변 배경은 인물 배치가 비교적 자연스럽고 접지감 만들기가 쉽습니다.", shadowDirection: 0.18, perspectiveSoftness: 1 },
+      "BG-002": { fitGrade: "A", fitLabel: "추천", fitReason: "구조물이 뚜렷해 관광지 느낌과 인물 배치 안정성이 좋습니다.", shadowDirection: 0.18, perspectiveSoftness: 1 },
+      "BG-003": { fitGrade: "B", fitLabel: "주의", fitReason: "언덕길 원근이 있어 인물 크기와 상하 위치를 조금 조정하는 편이 좋습니다.", shadowDirection: 0.16, perspectiveSoftness: 1.06 },
+      "BG-004": { fitGrade: "A", fitLabel: "추천", fitReason: "공원형 배경으로 인물이 서 있을 공간을 잡기 쉽습니다.", shadowDirection: 0.18, perspectiveSoftness: 1 },
+      "BG-005": { fitGrade: "B", fitLabel: "주의", fitReason: "나무와 주변 지형 비중이 커서 인물 위치를 수동으로 맞추는 편이 좋습니다.", shadowDirection: 0.16, perspectiveSoftness: 1.06 },
+      "BG-006": { fitGrade: "A", fitLabel: "추천", fitReason: "수목원 배경이라 인물 합성에 무난합니다.", shadowDirection: 0.18, perspectiveSoftness: 1 },
+      "BG-007": { fitGrade: "A", fitLabel: "추천", fitReason: "수목원 배경이라 인물 합성에 무난합니다.", shadowDirection: 0.18, perspectiveSoftness: 1 },
+      "BG-008": { fitGrade: "B", fitLabel: "주의", fitReason: "산성 지형은 바닥선이 사진마다 달라 위치 조정이 필요할 수 있습니다.", shadowDirection: 0.16, perspectiveSoftness: 1.06 },
+      "BG-009": { fitGrade: "B", fitLabel: "주의", fitReason: "산성 지형은 바닥선이 사진마다 달라 위치 조정이 필요할 수 있습니다.", shadowDirection: 0.16, perspectiveSoftness: 1.06 },
+      "BG-010": { fitGrade: "A", fitLabel: "추천", fitReason: "건축물 전경과 바닥 기준을 함께 잡기 좋은 배경입니다.", shadowDirection: 0.18, perspectiveSoftness: 1 },
+      "BG-011": { fitGrade: "B", fitLabel: "주의", fitReason: "사찰 전경은 인물 크기를 낮춰 잡아야 자연스러울 수 있습니다.", shadowDirection: 0.16, perspectiveSoftness: 1.06 },
+      "BG-012": { fitGrade: "A", fitLabel: "추천", fitReason: "전통 정원 배경으로 관광지 맥락이 선명하고 배치가 쉽습니다.", shadowDirection: 0.18, perspectiveSoftness: 1 },
+      "BG-013": { fitGrade: "A", fitLabel: "추천", fitReason: "전통 공간 배경이라 인물 합성 테스트에 적합합니다.", shadowDirection: 0.18, perspectiveSoftness: 1 },
+      "BG-014": { fitGrade: "A", fitLabel: "추천", fitReason: "한옥 배경으로 인물 배치가 안정적인 편입니다.", shadowDirection: 0.18, perspectiveSoftness: 1 },
+      "BG-015": { fitGrade: "B", fitLabel: "주의", fitReason: "정자와 수변 요소가 있어 인물 위치를 조금 조정하는 편이 좋습니다.", shadowDirection: 0.16, perspectiveSoftness: 1.06 },
+      "BG-016": { fitGrade: "B", fitLabel: "주의", fitReason: "해안 전망 배경은 바닥 기준이 약할 수 있어 크기 조정이 필요합니다.", shadowDirection: 0.16, perspectiveSoftness: 1.06 },
+      "BG-017": { fitGrade: "C", fitLabel: "비추천", fitReason: "계곡 배경은 발이 닿는 기준면이 불명확해 인물이 떠 보일 수 있습니다.", shadowDirection: 0.1, perspectiveSoftness: 1.18 },
+      "BG-018": { fitGrade: "A", fitLabel: "추천", fitReason: "전통 정원형 배경으로 인물 배치 후보를 잡기 좋습니다.", shadowDirection: 0.18, perspectiveSoftness: 1 },
+      "BG-019": { fitGrade: "A", fitLabel: "추천", fitReason: "사찰 관광지 배경으로 배치 안정성이 좋은 편입니다.", shadowDirection: 0.18, perspectiveSoftness: 1 },
+      "BG-020": { fitGrade: "A", fitLabel: "추천", fitReason: "다리와 보행 기준이 있어 인물 접지감을 만들기 좋습니다.", shadowDirection: 0.18, perspectiveSoftness: 1 },
+      "BG-021": { fitGrade: "A", fitLabel: "추천", fitReason: "읍성 거리형 배경이라 인물 합성이 자연스럽습니다.", shadowDirection: 0.18, perspectiveSoftness: 1 },
+      "BG-022": { fitGrade: "B", fitLabel: "주의", fitReason: "현대 건축 배경은 원근과 조명 차이를 확인하며 조정하는 편이 좋습니다.", shadowDirection: 0.16, perspectiveSoftness: 1.06 }
     };
 
     const backgroundFitCriteria = {
-      A: "거리, 산책로, 해변, 광장처럼 인물이 설 바닥면과 원근이 비교적 명확한 배경",
-      B: "야경, 노을, 전경처럼 톤 또는 거리감 보정이 필요한 배경",
-      C: "바닥 클로즈업, 하향 시점처럼 사람을 세우면 붙인 느낌이 강해지는 배경"
+      A: "보행면이나 배치 기준이 비교적 명확해 인물 합성에 적합한 배경",
+      B: "원근, 조명, 지형에 따라 수동 미세조정이 권장되는 배경",
+      C: "발이 닿는 기준면이 약하거나 시점 차이가 커서 합성 난이도가 높은 배경"
     };
 
     const backgroundTypeScaleGuides = {
-      "도심거리": { scale: 0.88, maxVisible: 0.58 },
-      "골목거리": { scale: 0.88, maxVisible: 0.58 },
-      "광장형": { scale: 0.90, maxVisible: 0.56 },
-      "수변산책로": { scale: 0.82, maxVisible: 0.52 },
-      "수변도시": { scale: 0.86, maxVisible: 0.52 },
-      "해안야경": { scale: 0.84, maxVisible: 0.50 },
-      "해변": { scale: 0.90, maxVisible: 0.56 },
-      "전경형": { scale: 0.82, maxVisible: 0.50 },
-      "조망야경": { scale: 0.80, maxVisible: 0.46 },
-      "조망노을": { scale: 0.82, maxVisible: 0.48 },
-      "실내보행": { scale: 0.88, maxVisible: 0.56 },
-      "하향시점": { scale: 0.78, maxVisible: 0.50 }
+      "관광지": { scale: 0.86, maxVisible: 0.56 },
+      "수변관광지": { scale: 0.84, maxVisible: 0.54 },
+      "건축관광지": { scale: 0.86, maxVisible: 0.54 },
+      "정원공원": { scale: 0.88, maxVisible: 0.58 },
+      "역사관광지": { scale: 0.86, maxVisible: 0.56 }
     };
 
     const sceneTypeDefaults = {
-      "도심거리": { sceneType: "shopping_street", category: "거리형", groundType: "walkway", perspective: "street", crowdLevel: "medium", lightingType: "day", autoToneProfile: { brightness: 0.00, contrast: 0.03, saturation: -0.01, warmth: 0.00 }, shadowProfile: { opacity: 0.24, blur: 18, offsetX: 0, offsetY: 8, scaleX: 1.05, scaleY: 0.34 } },
-      "도심야경": { sceneType: "city_night", category: "야경거리형", groundType: "walkway", perspective: "street", crowdLevel: "medium", lightingType: "night", autoToneProfile: { brightness: -0.12, contrast: 0.08, saturation: -0.10, warmth: -0.02 }, shadowProfile: { opacity: 0.32, blur: 24, offsetX: 2, offsetY: 10, scaleX: 1.12, scaleY: 0.36 } },
-      "수변산책로": { sceneType: "cheonggyecheon", category: "수변형", groundType: "walkway", perspective: "wide", crowdLevel: "low", lightingType: "night", autoToneProfile: { brightness: -0.13, contrast: 0.08, saturation: -0.09, warmth: -0.03 }, shadowProfile: { opacity: 0.30, blur: 24, offsetX: 0, offsetY: 10, scaleX: 1.16, scaleY: 0.34 } },
-      "수변도시": { sceneType: "waterside", category: "수변형", groundType: "platform", perspective: "wide", crowdLevel: "low", lightingType: "day", autoToneProfile: { brightness: -0.02, contrast: 0.04, saturation: -0.02, warmth: 0.00 }, shadowProfile: { opacity: 0.22, blur: 20, offsetX: 0, offsetY: 9, scaleX: 1.14, scaleY: 0.34 } },
-      "해안야경": { sceneType: "seaside_night", category: "해안형", groundType: "promenade", perspective: "wide", crowdLevel: "low", lightingType: "night", autoToneProfile: { brightness: -0.14, contrast: 0.08, saturation: -0.10, warmth: -0.02 }, shadowProfile: { opacity: 0.30, blur: 25, offsetX: 1, offsetY: 10, scaleX: 1.12, scaleY: 0.34 } },
-      "해변": { sceneType: "beach", category: "해변형", groundType: "sand", perspective: "wide", crowdLevel: "low", lightingType: "day", autoToneProfile: { brightness: 0.01, contrast: 0.03, saturation: 0.00, warmth: 0.02 }, shadowProfile: { opacity: 0.20, blur: 22, offsetX: 0, offsetY: 9, scaleX: 1.18, scaleY: 0.32 } },
-      "조망야경": { sceneType: "wide_night_view", category: "전경형", groundType: "viewpoint", perspective: "wide", crowdLevel: "low", lightingType: "night", autoToneProfile: { brightness: -0.16, contrast: 0.08, saturation: -0.12, warmth: -0.03 }, shadowProfile: { opacity: 0.24, blur: 28, offsetX: 0, offsetY: 8, scaleX: 1.10, scaleY: 0.30 } },
-      "조망노을": { sceneType: "sunset_view", category: "전경형", groundType: "viewpoint", perspective: "wide", crowdLevel: "low", lightingType: "sunset", autoToneProfile: { brightness: -0.08, contrast: 0.05, saturation: 0.02, warmth: 0.10 }, shadowProfile: { opacity: 0.22, blur: 24, offsetX: -2, offsetY: 9, scaleX: 1.12, scaleY: 0.32 } },
-      "실내보행": { sceneType: "indoor_walkway", category: "실내형", groundType: "floor", perspective: "interior", crowdLevel: "medium", lightingType: "indoor", autoToneProfile: { brightness: -0.03, contrast: 0.04, saturation: -0.02, warmth: 0.03 }, shadowProfile: { opacity: 0.25, blur: 18, offsetX: 0, offsetY: 7, scaleX: 1.06, scaleY: 0.34 } },
-      "하향시점": { sceneType: "awkward_perspective", category: "비추천", groundType: "closeup_floor", perspective: "overhead", crowdLevel: "high", lightingType: "day", autoToneProfile: { brightness: -0.02, contrast: 0.03, saturation: -0.03, warmth: 0.00 }, shadowProfile: { opacity: 0.34, blur: 16, offsetX: 0, offsetY: 8, scaleX: 1.28, scaleY: 0.28 } }
+      "관광지": { sceneType: "place", category: "관광지", groundType: "walkway", perspective: "wide", crowdLevel: "low", lightingType: "day", autoToneProfile: { brightness: 0.00, contrast: 0.03, saturation: -0.01, warmth: 0.00 }, shadowProfile: { opacity: 0.24, blur: 20, offsetX: 0, offsetY: 9, scaleX: 1.10, scaleY: 0.34 } },
+      "수변관광지": { sceneType: "waterside_place", category: "수변", groundType: "shoreline", perspective: "wide", crowdLevel: "low", lightingType: "day", autoToneProfile: { brightness: 0.00, contrast: 0.03, saturation: 0.00, warmth: 0.02 }, shadowProfile: { opacity: 0.22, blur: 22, offsetX: 0, offsetY: 9, scaleX: 1.16, scaleY: 0.32 } },
+      "건축관광지": { sceneType: "architecture_place", category: "건축", groundType: "courtyard", perspective: "wide", crowdLevel: "low", lightingType: "day", autoToneProfile: { brightness: -0.01, contrast: 0.04, saturation: -0.01, warmth: 0.01 }, shadowProfile: { opacity: 0.24, blur: 18, offsetX: 0, offsetY: 8, scaleX: 1.08, scaleY: 0.34 } },
+      "정원공원": { sceneType: "garden_place", category: "정원공원", groundType: "garden_path", perspective: "wide", crowdLevel: "low", lightingType: "day", autoToneProfile: { brightness: 0.00, contrast: 0.03, saturation: 0.00, warmth: 0.01 }, shadowProfile: { opacity: 0.22, blur: 20, offsetX: 0, offsetY: 9, scaleX: 1.12, scaleY: 0.34 } },
+      "역사관광지": { sceneType: "historic_place", category: "역사", groundType: "stone_path", perspective: "wide", crowdLevel: "low", lightingType: "day", autoToneProfile: { brightness: -0.01, contrast: 0.04, saturation: -0.01, warmth: 0.01 }, shadowProfile: { opacity: 0.24, blur: 20, offsetX: 0, offsetY: 9, scaleX: 1.12, scaleY: 0.34 } }
     };
-    Object.assign(sceneTypeDefaults, {
-      "야경광장": sceneTypeDefaults["도심야경"],
-      "넓은야경": sceneTypeDefaults["조망야경"],
-      "전경형": sceneTypeDefaults["조망야경"],
-      "수변일몰": sceneTypeDefaults["조망노을"],
-      "마리나": sceneTypeDefaults["수변도시"],
-      "시장거리": sceneTypeDefaults["도심거리"],
-      "실내촬영장": sceneTypeDefaults["실내보행"]
-    });
 
     const placementProfiles = {
-      "BG-001": { type: "도심거리", scale: 0.88, groundOffset: 10, xOffset: -0.01, maxVisible: 0.58, placementZones: [{ x: 0.48, y: 0.865, w: 0.18, h: 0.10, priority: 1 }] },
-      "BG-002": { type: "도심야경", scale: 0.86, groundOffset: 8, xOffset: 0.00, maxVisible: 0.56, placementZones: [{ x: 0.48, y: 0.865, w: 0.18, h: 0.10, priority: 1 }] },
-      "BG-003": { type: "골목거리", scale: 0.88, groundOffset: 12, xOffset: 0.00, maxVisible: 0.58, placementZones: [{ x: 0.50, y: 0.875, w: 0.20, h: 0.10, priority: 1 }] },
-      "BG-004": { type: "광장형", scale: 0.90, groundOffset: 18, xOffset: 0.00, maxVisible: 0.56, placementZones: [{ x: 0.50, y: 0.855, w: 0.22, h: 0.10, priority: 1 }] },
-      "BG-005": { type: "야경광장", scale: 0.88, groundOffset: 16, xOffset: 0.00, maxVisible: 0.54, placementZones: [{ x: 0.48, y: 0.850, w: 0.20, h: 0.10, priority: 1 }] },
-      "BG-008": { type: "넓은야경", scale: 0.86, groundOffset: 10, xOffset: 0.00, maxVisible: 0.52 },
-      "BG-009": { type: "실내보행", scale: 0.88, groundOffset: 8, xOffset: 0.00, maxVisible: 0.58 },
-      "BG-011": { type: "전경형", scale: 0.82, groundOffset: 4, xOffset: 0.00, maxVisible: 0.50 },
-      "BG-012": { type: "도심거리", scale: 0.86, groundOffset: 8, xOffset: 0.00, maxVisible: 0.58, placementZones: [{ x: 0.52, y: 0.885, w: 0.18, h: 0.10, priority: 1, label: "중앙 보행로" }, { x: 0.66, y: 0.875, w: 0.16, h: 0.10, priority: 2, label: "우측 보행 흐름" }] },
-      "BG-013": { type: "도심거리", scale: 0.87, groundOffset: 8, xOffset: -0.01, maxVisible: 0.58, placementZones: [{ x: 0.50, y: 0.885, w: 0.18, h: 0.10, priority: 1, label: "중앙 보행 공간" }, { x: 0.64, y: 0.875, w: 0.16, h: 0.10, priority: 2, label: "우측 보행 공간" }] },
-      "BG-014": { type: "도심거리", scale: 0.88, groundOffset: 8, xOffset: 0.00, maxVisible: 0.58, placementZones: [{ x: 0.50, y: 0.885, w: 0.18, h: 0.10, priority: 1, label: "거리 보행면" }] },
-      "BG-016": { type: "조망노을", scale: 0.82, groundOffset: 2, xOffset: 0.01, maxVisible: 0.48 },
-      "BG-017": { type: "조망야경", scale: 0.80, groundOffset: 2, xOffset: 0.00, maxVisible: 0.46 },
-      "BG-018": { type: "조망야경", scale: 0.80, groundOffset: 2, xOffset: 0.01, maxVisible: 0.46 },
-      "BG-019": { type: "수변산책로", scale: 0.82, groundOffset: 10, xOffset: 0.00, maxVisible: 0.52, placementZones: [{ x: 0.72, y: 0.855, w: 0.18, h: 0.10, priority: 1, label: "우측 보행로" }, { x: 0.58, y: 0.865, w: 0.14, h: 0.10, priority: 2, label: "중앙 우측 바닥" }], avoidZones: [{ x: 0.36, y: 0.80, w: 0.40, h: 0.28, label: "수로 영역" }] },
-      "BG-020": { type: "수변산책로", scale: 0.82, groundOffset: 10, xOffset: 0.00, maxVisible: 0.52, placementZones: [{ x: 0.70, y: 0.858, w: 0.18, h: 0.10, priority: 1, label: "우측 보행로" }, { x: 0.56, y: 0.866, w: 0.14, h: 0.10, priority: 2, label: "중앙 우측 바닥" }], avoidZones: [{ x: 0.34, y: 0.80, w: 0.42, h: 0.28, label: "수로 영역" }] },
-      "BG-021": { type: "수변산책로", scale: 0.82, groundOffset: 10, xOffset: 0.00, maxVisible: 0.52, placementZones: [{ x: 0.68, y: 0.858, w: 0.18, h: 0.10, priority: 1, label: "우측 보행로" }, { x: 0.54, y: 0.866, w: 0.14, h: 0.10, priority: 2, label: "중앙 우측 바닥" }], avoidZones: [{ x: 0.32, y: 0.80, w: 0.42, h: 0.28, label: "수로 영역" }] },
-      "BG-022": { type: "수변일몰", scale: 0.84, groundOffset: 8, xOffset: 0.00, maxVisible: 0.50, placementZones: [{ x: 0.62, y: 0.845, w: 0.18, h: 0.10, priority: 1, label: "강변 가장자리" }], avoidZones: [{ x: 0.36, y: 0.74, w: 0.50, h: 0.28, label: "수면 영역" }] },
-      "BG-023": { type: "해안야경", scale: 0.84, groundOffset: 10, xOffset: 0.00, maxVisible: 0.50, placementZones: [{ x: 0.54, y: 0.835, w: 0.20, h: 0.10, priority: 1 }] },
-      "BG-024": { type: "수변도시", scale: 0.86, groundOffset: 10, xOffset: 0.00, maxVisible: 0.52, placementZones: [{ x: 0.60, y: 0.845, w: 0.20, h: 0.10, priority: 1 }], avoidZones: [{ x: 0.38, y: 0.75, w: 0.42, h: 0.25 }] },
-      "BG-025": { type: "수변도시", scale: 0.86, groundOffset: 10, xOffset: -0.01, maxVisible: 0.52, placementZones: [{ x: 0.62, y: 0.845, w: 0.20, h: 0.10, priority: 1 }], avoidZones: [{ x: 0.38, y: 0.75, w: 0.42, h: 0.25 }] },
-      "BG-026": { type: "하향시점", scale: 0.78, groundOffset: 34, xOffset: -0.03, maxVisible: 0.50, contactBoost: 1.22 },
-      "BG-027": { type: "도심거리", scale: 0.88, groundOffset: 8, xOffset: 0.00, maxVisible: 0.58 },
-      "BG-028": { type: "실내보행", scale: 0.88, groundOffset: 8, xOffset: 0.00, maxVisible: 0.56 },
-      "BG-029": { type: "실내촬영장", scale: 0.84, groundOffset: 8, xOffset: 0.00, maxVisible: 0.52 },
-      "BG-030": { type: "마리나", scale: 0.88, groundOffset: 12, xOffset: 0.00, maxVisible: 0.54, placementZones: [{ x: 0.62, y: 0.858, w: 0.18, h: 0.10, priority: 1 }] },
-      "BG-031": { type: "시장거리", scale: 0.88, groundOffset: 8, xOffset: 0.00, maxVisible: 0.58 },
-      "BG-032": { type: "해변", scale: 0.90, groundOffset: 14, xOffset: 0.00, maxVisible: 0.56, placementZones: [{ x: 0.50, y: 0.865, w: 0.24, h: 0.10, priority: 1 }] }
+      "BG-001": { type: "수변관광지", scale: 0.86, groundOffset: 10, xOffset: 0.00, maxVisible: 0.56, placementZones: [{ x: 0.50, y: 0.86, w: 0.22, h: 0.10, priority: 1, label: "중앙 배치" }] },
+      "BG-002": { type: "역사관광지", scale: 0.86, groundOffset: 10, xOffset: 0.00, maxVisible: 0.56, placementZones: [{ x: 0.50, y: 0.86, w: 0.22, h: 0.10, priority: 1, label: "중앙 배치" }] },
+      "BG-003": { type: "관광지", scale: 0.86, groundOffset: 10, xOffset: 0.00, maxVisible: 0.56, placementZones: [{ x: 0.50, y: 0.86, w: 0.22, h: 0.10, priority: 1, label: "중앙 배치" }] },
+      "BG-004": { type: "정원공원", scale: 0.86, groundOffset: 10, xOffset: 0.00, maxVisible: 0.56, placementZones: [{ x: 0.50, y: 0.86, w: 0.22, h: 0.10, priority: 1, label: "중앙 배치" }] },
+      "BG-005": { type: "정원공원", scale: 0.86, groundOffset: 10, xOffset: 0.00, maxVisible: 0.56, placementZones: [{ x: 0.50, y: 0.86, w: 0.22, h: 0.10, priority: 1, label: "중앙 배치" }] },
+      "BG-006": { type: "정원공원", scale: 0.86, groundOffset: 10, xOffset: 0.00, maxVisible: 0.56, placementZones: [{ x: 0.50, y: 0.86, w: 0.22, h: 0.10, priority: 1, label: "중앙 배치" }] },
+      "BG-007": { type: "정원공원", scale: 0.86, groundOffset: 10, xOffset: 0.00, maxVisible: 0.56, placementZones: [{ x: 0.50, y: 0.86, w: 0.22, h: 0.10, priority: 1, label: "중앙 배치" }] },
+      "BG-008": { type: "역사관광지", scale: 0.86, groundOffset: 10, xOffset: 0.00, maxVisible: 0.56, placementZones: [{ x: 0.50, y: 0.86, w: 0.22, h: 0.10, priority: 1, label: "중앙 배치" }] },
+      "BG-009": { type: "역사관광지", scale: 0.86, groundOffset: 10, xOffset: 0.00, maxVisible: 0.56, placementZones: [{ x: 0.50, y: 0.86, w: 0.22, h: 0.10, priority: 1, label: "중앙 배치" }] },
+      "BG-010": { type: "건축관광지", scale: 0.86, groundOffset: 10, xOffset: 0.00, maxVisible: 0.56, placementZones: [{ x: 0.50, y: 0.86, w: 0.22, h: 0.10, priority: 1, label: "중앙 배치" }] },
+      "BG-011": { type: "건축관광지", scale: 0.86, groundOffset: 10, xOffset: 0.00, maxVisible: 0.56, placementZones: [{ x: 0.50, y: 0.86, w: 0.22, h: 0.10, priority: 1, label: "중앙 배치" }] },
+      "BG-012": { type: "정원공원", scale: 0.86, groundOffset: 10, xOffset: 0.00, maxVisible: 0.56, placementZones: [{ x: 0.50, y: 0.86, w: 0.22, h: 0.10, priority: 1, label: "중앙 배치" }] },
+      "BG-013": { type: "건축관광지", scale: 0.86, groundOffset: 10, xOffset: 0.00, maxVisible: 0.56, placementZones: [{ x: 0.50, y: 0.86, w: 0.22, h: 0.10, priority: 1, label: "중앙 배치" }] },
+      "BG-014": { type: "건축관광지", scale: 0.86, groundOffset: 10, xOffset: 0.00, maxVisible: 0.56, placementZones: [{ x: 0.50, y: 0.86, w: 0.22, h: 0.10, priority: 1, label: "중앙 배치" }] },
+      "BG-015": { type: "관광지", scale: 0.86, groundOffset: 10, xOffset: 0.00, maxVisible: 0.56, placementZones: [{ x: 0.50, y: 0.86, w: 0.22, h: 0.10, priority: 1, label: "중앙 배치" }] },
+      "BG-016": { type: "수변관광지", scale: 0.86, groundOffset: 10, xOffset: 0.00, maxVisible: 0.56, placementZones: [{ x: 0.50, y: 0.86, w: 0.22, h: 0.10, priority: 1, label: "중앙 배치" }] },
+      "BG-017": { type: "수변관광지", scale: 0.86, groundOffset: 10, xOffset: 0.00, maxVisible: 0.56, placementZones: [{ x: 0.50, y: 0.86, w: 0.22, h: 0.10, priority: 1, label: "중앙 배치" }] },
+      "BG-018": { type: "정원공원", scale: 0.86, groundOffset: 10, xOffset: 0.00, maxVisible: 0.56, placementZones: [{ x: 0.50, y: 0.86, w: 0.22, h: 0.10, priority: 1, label: "중앙 배치" }] },
+      "BG-019": { type: "건축관광지", scale: 0.86, groundOffset: 10, xOffset: 0.00, maxVisible: 0.56, placementZones: [{ x: 0.50, y: 0.86, w: 0.22, h: 0.10, priority: 1, label: "중앙 배치" }] },
+      "BG-020": { type: "수변관광지", scale: 0.86, groundOffset: 10, xOffset: 0.00, maxVisible: 0.56, placementZones: [{ x: 0.50, y: 0.86, w: 0.22, h: 0.10, priority: 1, label: "중앙 배치" }] },
+      "BG-021": { type: "역사관광지", scale: 0.86, groundOffset: 10, xOffset: 0.00, maxVisible: 0.56, placementZones: [{ x: 0.50, y: 0.86, w: 0.22, h: 0.10, priority: 1, label: "중앙 배치" }] },
+      "BG-022": { type: "건축관광지", scale: 0.86, groundOffset: 10, xOffset: 0.00, maxVisible: 0.56, placementZones: [{ x: 0.50, y: 0.86, w: 0.22, h: 0.10, priority: 1, label: "중앙 배치" }] }
     };
 
     backgrounds.forEach((bg) => {
@@ -1638,10 +1834,10 @@
     function renderBackgrounds() {
       const q = searchInput.value.trim().toLowerCase();
       const filtered = backgrounds.filter((bg) => {
-        const cityOk = currentCity === "전체" || bg.city === currentCity;
-        const qOk = !q || `${bg.id} ${bg.nameKo} ${bg.city} ${bg.theme} ${bg.fitLabel}`.toLowerCase().includes(q);
+        const filterOk = currentCity === "전체" || bg.fitLabel === currentCity;
+        const qOk = !q || `${bg.id} ${bg.nameKo} ${bg.city} ${bg.region || ""} ${bg.theme} ${bg.fitLabel}`.toLowerCase().includes(q);
         const fitOk = !onlyRecommended || bg.fitGrade === "A";
-        return cityOk && qOk && fitOk;
+        return filterOk && qOk && fitOk;
       });
 
       backgroundGrid.innerHTML = "";
@@ -1657,7 +1853,7 @@
           </div>
           <div class="bg-info">
             <div class="bg-name">${bg.nameKo}</div>
-            <div class="bg-sub">${bg.city} · ${bg.theme} · 적합도 ${bg.fitLabel}</div>
+            <div class="bg-sub">${bg.region || bg.city} · ${bg.theme} · 적합도 ${bg.fitLabel}</div>
           </div>
         `;
         const img = card.querySelector("img");
@@ -1694,7 +1890,7 @@
       const score = bg.lastAutoPlacement ? `${bg.lastAutoPlacement.score}` : "대기";
       const label = bg.lastAutoPlacement ? bg.lastAutoPlacement.label : "인물 업로드 후 계산";
       const zoneLabel = bg.lastAutoPlacement && bg.lastAutoPlacement.zoneLabel ? bg.lastAutoPlacement.zoneLabel : "기본 후보";
-      selectedBackgroundText.innerHTML = `<strong>${bg.id} ${bg.nameKo}</strong><br>${bg.city} · ${bg.theme}<br>sceneType ${bg.sceneType} / ${bg.category}<br>ground ${bg.groundType} · lighting ${bg.lightingType}<br>배경 적합도: <strong>${bg.fitLabel}</strong><br>자동 배치: <strong>${label}</strong><br>자동 배치 점수: <strong>${score}</strong><br>추천 위치: ${zoneLabel}`;
+      selectedBackgroundText.innerHTML = `<strong>${bg.id} ${bg.nameKo}</strong><br>${bg.region || bg.city} · ${bg.theme}<br>sceneType ${bg.sceneType} / ${bg.category}<br>ground ${bg.groundType} · lighting ${bg.lightingType}<br>배경 적합도: <strong>${bg.fitLabel}</strong><br>자동 배치: <strong>${label}</strong><br>자동 배치 점수: <strong>${score}</strong><br>추천 위치: ${zoneLabel}`;
     }
 
     function getFitDifficultyMessage(bg) {

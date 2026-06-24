@@ -1,424 +1,360 @@
 {
-  "version": "1.2",
+  "version": "2.0",
   "project": "Snapplanet",
-  "lastUpdated": "2026-05-19",
-  "note": "A안 기준: 서울 BG-001~BG-021, 부산 BG-022~BG-032만 반영. 실제 폴더 파일명 기준.",
+  "lastUpdated": "2026-06-24",
+  "note": "GitHub Pages 정적 MVP용 새 배경 목록. assets/backgrounds/places 폴더의 jpg/png 파일 기준.",
   "backgrounds": [
     {
       "id": "BG-001",
-      "nameKo": "가로수길 낮",
-      "city": "서울",
-      "district": "강남",
-      "theme": "도시거리",
-      "mood": [
-        "가을",
-        "감성"
-      ],
-      "compositeLevel": "medium",
-      "image": "assets/backgrounds/seoul/BG-001 가로수길 낮.png"
+      "nameKo": "부남해변",
+      "city": "지역 미확인",
+      "region": "지역 미확인",
+      "theme": "해변",
+      "image": "assets/backgrounds/places/bunamhaebyeon_002.jpg",
+      "groundY": 0.86,
+      "defaultScale": 0.56,
+      "suggestedX": 0.5,
+      "tone": "day",
+      "compositeLevel": "high",
+      "fitGrade": "A",
+      "fitLabel": "추천",
+      "fitReason": "해변 배경은 인물 배치가 비교적 자연스럽고 접지감 만들기가 쉽습니다."
     },
     {
       "id": "BG-002",
-      "nameKo": "가로수길 밤",
-      "city": "서울",
-      "district": "강남",
-      "theme": "도시거리",
-      "mood": [
-        "야경",
-        "감성"
-      ],
+      "nameKo": "별방진",
+      "city": "지역 미확인",
+      "region": "지역 미확인",
+      "theme": "역사유적",
+      "image": "assets/backgrounds/places/byeolbangjin_002.jpg",
+      "groundY": 0.86,
+      "defaultScale": 0.56,
+      "suggestedX": 0.5,
+      "tone": "day",
       "compositeLevel": "high",
-      "image": "assets/backgrounds/seoul/BG-002 가로수길 밤.png"
+      "fitGrade": "A",
+      "fitLabel": "추천",
+      "fitReason": "구조물이 뚜렷해 관광지 느낌과 인물 배치 안정성이 좋습니다."
     },
     {
       "id": "BG-003",
-      "nameKo": "가로수길 골목",
-      "city": "서울",
-      "district": "강남",
-      "theme": "골목·거리",
-      "mood": [
-        "트렌디",
-        "힙함"
-      ],
+      "nameKo": "청라언덕",
+      "city": "지역 미확인",
+      "region": "지역 미확인",
+      "theme": "언덕길",
+      "image": "assets/backgrounds/places/cheongla-eondeog_005.jpg",
+      "groundY": 0.86,
+      "defaultScale": 0.56,
+      "suggestedX": 0.5,
+      "tone": "day",
       "compositeLevel": "medium",
-      "image": "assets/backgrounds/seoul/BG-003 가로수길 골목.png"
+      "fitGrade": "B",
+      "fitLabel": "주의",
+      "fitReason": "언덕길 원근이 있어 인물 크기와 상하 위치를 조금 조정하는 편이 좋습니다."
     },
     {
       "id": "BG-004",
-      "nameKo": "경복궁 낮",
-      "city": "서울",
-      "district": "종로",
-      "theme": "전통·역사",
-      "mood": [
-        "전통",
-        "웅장"
-      ],
-      "compositeLevel": "low",
-      "image": "assets/backgrounds/seoul/BG-004 경복궁 낮.png"
+      "nameKo": "청라호수공원",
+      "city": "지역 미확인",
+      "region": "지역 미확인",
+      "theme": "공원",
+      "image": "assets/backgrounds/places/cheonglahosugong-won_002.jpg",
+      "groundY": 0.86,
+      "defaultScale": 0.56,
+      "suggestedX": 0.5,
+      "tone": "day",
+      "compositeLevel": "high",
+      "fitGrade": "A",
+      "fitLabel": "추천",
+      "fitReason": "공원형 배경으로 인물이 서 있을 공간을 잡기 쉽습니다."
     },
     {
       "id": "BG-005",
-      "nameKo": "경복궁 밤",
-      "city": "서울",
-      "district": "종로",
-      "theme": "전통·역사",
-      "mood": [
-        "야경",
-        "시네마틱"
-      ],
-      "compositeLevel": "low",
-      "image": "assets/backgrounds/seoul/BG-005 경복궁 밤.png"
+      "nameKo": "가림성 느티나무",
+      "city": "지역 미확인",
+      "region": "지역 미확인",
+      "theme": "나무명소",
+      "image": "assets/backgrounds/places/galimseong neutinamu.jpg",
+      "groundY": 0.86,
+      "defaultScale": 0.56,
+      "suggestedX": 0.5,
+      "tone": "day",
+      "compositeLevel": "medium",
+      "fitGrade": "B",
+      "fitLabel": "주의",
+      "fitReason": "나무와 주변 지형 비중이 커서 인물 위치를 수동으로 맞추는 편이 좋습니다."
     },
     {
       "id": "BG-006",
-      "nameKo": "남대문",
-      "city": "서울",
-      "district": "중구",
-      "theme": "랜드마크",
-      "mood": [
-        "전통",
-        "상징"
-      ],
-      "compositeLevel": "medium",
-      "image": "assets/backgrounds/seoul/BG-006 남대문.png"
+      "nameKo": "가산수피아 1",
+      "city": "지역 미확인",
+      "region": "지역 미확인",
+      "theme": "수목원",
+      "image": "assets/backgrounds/places/gasansupia_007.jpg",
+      "groundY": 0.86,
+      "defaultScale": 0.56,
+      "suggestedX": 0.5,
+      "tone": "day",
+      "compositeLevel": "high",
+      "fitGrade": "A",
+      "fitLabel": "추천",
+      "fitReason": "수목원 배경이라 인물 합성에 무난합니다."
     },
     {
       "id": "BG-007",
-      "nameKo": "남대문시장",
-      "city": "서울",
-      "district": "중구",
-      "theme": "전통시장",
-      "mood": [
-        "활기",
-        "로컬"
-      ],
-      "compositeLevel": "medium",
-      "image": "assets/backgrounds/seoul/BG-007 남대문시장.png"
+      "nameKo": "가산수피아 2",
+      "city": "지역 미확인",
+      "region": "지역 미확인",
+      "theme": "수목원",
+      "image": "assets/backgrounds/places/gasansupia_012.jpg",
+      "groundY": 0.86,
+      "defaultScale": 0.56,
+      "suggestedX": 0.5,
+      "tone": "day",
+      "compositeLevel": "high",
+      "fitGrade": "A",
+      "fitLabel": "추천",
+      "fitReason": "수목원 배경이라 인물 합성에 무난합니다."
     },
     {
       "id": "BG-008",
-      "nameKo": "동대문 야경",
-      "city": "서울",
-      "district": "중구",
-      "theme": "쇼핑거리",
-      "mood": [
-        "야경",
-        "화려함"
-      ],
+      "nameKo": "고모산성 1",
+      "city": "지역 미확인",
+      "region": "지역 미확인",
+      "theme": "산성",
+      "image": "assets/backgrounds/places/gomosanseong_009.jpg",
+      "groundY": 0.86,
+      "defaultScale": 0.56,
+      "suggestedX": 0.5,
+      "tone": "day",
       "compositeLevel": "medium",
-      "image": "assets/backgrounds/seoul/BG-008 동대문 야경.png"
+      "fitGrade": "B",
+      "fitLabel": "주의",
+      "fitReason": "산성 지형은 바닥선이 사진마다 달라 위치 조정이 필요할 수 있습니다."
     },
     {
       "id": "BG-009",
-      "nameKo": "롯데월드 실내",
-      "city": "서울",
-      "district": "송파",
-      "theme": "테마파크",
-      "mood": [
-        "환상적",
-        "가족형"
-      ],
+      "nameKo": "고모산성 2",
+      "city": "지역 미확인",
+      "region": "지역 미확인",
+      "theme": "산성",
+      "image": "assets/backgrounds/places/gomosanseong_017.jpg",
+      "groundY": 0.86,
+      "defaultScale": 0.56,
+      "suggestedX": 0.5,
+      "tone": "day",
       "compositeLevel": "medium",
-      "image": "assets/backgrounds/seoul/BG-009 롯데월드 실내.png"
+      "fitGrade": "B",
+      "fitLabel": "주의",
+      "fitReason": "산성 지형은 바닥선이 사진마다 달라 위치 조정이 필요할 수 있습니다."
     },
     {
       "id": "BG-010",
-      "nameKo": "롯데월드 야경",
-      "city": "서울",
-      "district": "송파",
-      "theme": "테마파크",
-      "mood": [
-        "야경",
-        "판타지"
-      ],
-      "compositeLevel": "medium",
-      "image": "assets/backgrounds/seoul/BG-010 롯데월드 야경.png"
+      "nameKo": "공세리성당",
+      "city": "지역 미확인",
+      "region": "지역 미확인",
+      "theme": "성당",
+      "image": "assets/backgrounds/places/gongseliseongdang_004.jpg",
+      "groundY": 0.86,
+      "defaultScale": 0.56,
+      "suggestedX": 0.5,
+      "tone": "day",
+      "compositeLevel": "high",
+      "fitGrade": "A",
+      "fitLabel": "추천",
+      "fitReason": "건축물 전경과 바닥 기준을 함께 잡기 좋은 배경입니다."
     },
     {
       "id": "BG-011",
-      "nameKo": "롯데월드 전경",
-      "city": "서울",
-      "district": "송파",
-      "theme": "랜드마크",
-      "mood": [
-        "도심",
-        "화려함"
-      ],
-      "compositeLevel": "low",
-      "image": "assets/backgrounds/seoul/BG-011 롯데월드 전경.png"
+      "nameKo": "관음사",
+      "city": "지역 미확인",
+      "region": "지역 미확인",
+      "theme": "사찰",
+      "image": "assets/backgrounds/places/gwan-eumsa_008.jpg",
+      "groundY": 0.86,
+      "defaultScale": 0.56,
+      "suggestedX": 0.5,
+      "tone": "day",
+      "compositeLevel": "medium",
+      "fitGrade": "B",
+      "fitLabel": "주의",
+      "fitReason": "사찰 전경은 인물 크기를 낮춰 잡아야 자연스러울 수 있습니다."
     },
     {
       "id": "BG-012",
-      "nameKo": "명동 쇼핑거리 1",
-      "city": "서울",
-      "district": "중구",
-      "theme": "쇼핑거리",
-      "mood": [
-        "활기",
-        "관광"
-      ],
-      "compositeLevel": "medium",
-      "image": "assets/backgrounds/seoul/BG-012 명동 쇼핑거리 1.jpg"
+      "nameKo": "광한루원",
+      "city": "지역 미확인",
+      "region": "지역 미확인",
+      "theme": "전통정원",
+      "image": "assets/backgrounds/places/gwanghanluwon_008.jpg",
+      "groundY": 0.86,
+      "defaultScale": 0.56,
+      "suggestedX": 0.5,
+      "tone": "day",
+      "compositeLevel": "high",
+      "fitGrade": "A",
+      "fitLabel": "추천",
+      "fitReason": "전통 정원 배경으로 관광지 맥락이 선명하고 배치가 쉽습니다."
     },
     {
       "id": "BG-013",
-      "nameKo": "명동 쇼핑거리 2",
-      "city": "서울",
-      "district": "중구",
-      "theme": "쇼핑거리",
-      "mood": [
-        "K-쇼핑",
-        "활기"
-      ],
-      "compositeLevel": "medium",
-      "image": "assets/backgrounds/seoul/BG-013 명동 쇼핑거리 2.jpg"
+      "nameKo": "한국의집",
+      "city": "지역 미확인",
+      "region": "지역 미확인",
+      "theme": "전통공간",
+      "image": "assets/backgrounds/places/hangug-uijib_026.jpg",
+      "groundY": 0.86,
+      "defaultScale": 0.56,
+      "suggestedX": 0.5,
+      "tone": "day",
+      "compositeLevel": "high",
+      "fitGrade": "A",
+      "fitLabel": "추천",
+      "fitReason": "전통 공간 배경이라 인물 합성 테스트에 적합합니다."
     },
     {
       "id": "BG-014",
-      "nameKo": "명동 쇼핑거리 3",
-      "city": "서울",
-      "district": "중구",
-      "theme": "쇼핑거리",
-      "mood": [
-        "도심",
-        "활기"
-      ],
-      "compositeLevel": "medium",
-      "image": "assets/backgrounds/seoul/BG-014 명동 쇼핑거리 3.jpg"
+      "nameKo": "락고재",
+      "city": "지역 미확인",
+      "region": "지역 미확인",
+      "theme": "한옥",
+      "image": "assets/backgrounds/places/laggojae_006.jpg",
+      "groundY": 0.86,
+      "defaultScale": 0.56,
+      "suggestedX": 0.5,
+      "tone": "day",
+      "compositeLevel": "high",
+      "fitGrade": "A",
+      "fitLabel": "추천",
+      "fitReason": "한옥 배경으로 인물 배치가 안정적인 편입니다."
     },
     {
       "id": "BG-015",
-      "nameKo": "명동 롯데백화점 야경",
-      "city": "서울",
-      "district": "중구",
-      "theme": "랜드마크",
-      "mood": [
-        "야경",
-        "럭셔리"
-      ],
+      "nameKo": "만휴정",
+      "city": "지역 미확인",
+      "region": "지역 미확인",
+      "theme": "정자",
+      "image": "assets/backgrounds/places/manhyujeong_009.jpg",
+      "groundY": 0.86,
+      "defaultScale": 0.56,
+      "suggestedX": 0.5,
+      "tone": "day",
       "compositeLevel": "medium",
-      "image": "assets/backgrounds/seoul/BG-015 명동 롯데백화점 야경.jpg"
+      "fitGrade": "B",
+      "fitLabel": "주의",
+      "fitReason": "정자와 수변 요소가 있어 인물 위치를 조금 조정하는 편이 좋습니다."
     },
     {
       "id": "BG-016",
-      "nameKo": "서울타워 노을 전경",
-      "city": "서울",
-      "district": "용산",
-      "theme": "랜드마크",
-      "mood": [
-        "노을",
-        "감성"
-      ],
-      "compositeLevel": "low",
-      "image": "assets/backgrounds/seoul/BG-016 서울타워 노을 전경.png"
+      "nameKo": "몰운대",
+      "city": "지역 미확인",
+      "region": "지역 미확인",
+      "theme": "해안전망",
+      "image": "assets/backgrounds/places/mol-undae_010.jpg",
+      "groundY": 0.86,
+      "defaultScale": 0.56,
+      "suggestedX": 0.5,
+      "tone": "day",
+      "compositeLevel": "medium",
+      "fitGrade": "B",
+      "fitLabel": "주의",
+      "fitReason": "해안 전망 배경은 바닥 기준이 약할 수 있어 크기 조정이 필요합니다."
     },
     {
       "id": "BG-017",
-      "nameKo": "서울타워 야경 1",
-      "city": "서울",
-      "district": "용산",
-      "theme": "랜드마크",
-      "mood": [
-        "야경",
-        "상징"
-      ],
-      "compositeLevel": "medium",
-      "image": "assets/backgrounds/seoul/BG-017 서울타워 야경 1.png"
+      "nameKo": "문경 선유동계곡",
+      "city": "지역 미확인",
+      "region": "지역 미확인",
+      "theme": "계곡",
+      "image": "assets/backgrounds/places/mungyeongseon-yudong-gyegog_013.jpg",
+      "groundY": 0.86,
+      "defaultScale": 0.56,
+      "suggestedX": 0.5,
+      "tone": "day",
+      "compositeLevel": "low",
+      "fitGrade": "C",
+      "fitLabel": "비추천",
+      "fitReason": "계곡 배경은 발이 닿는 기준면이 불명확해 인물이 떠 보일 수 있습니다."
     },
     {
       "id": "BG-018",
-      "nameKo": "서울타워 야경 2",
-      "city": "서울",
-      "district": "용산",
-      "theme": "랜드마크",
-      "mood": [
-        "야경",
-        "고요함"
-      ],
-      "compositeLevel": "medium",
-      "image": "assets/backgrounds/seoul/BG-018 서울타워 야경 2.png"
+      "nameKo": "명옥헌 원림",
+      "city": "지역 미확인",
+      "region": "지역 미확인",
+      "theme": "전통정원",
+      "image": "assets/backgrounds/places/myeong-ogheon wonlim_022.jpg",
+      "groundY": 0.86,
+      "defaultScale": 0.56,
+      "suggestedX": 0.5,
+      "tone": "day",
+      "compositeLevel": "high",
+      "fitGrade": "A",
+      "fitLabel": "추천",
+      "fitReason": "전통 정원형 배경으로 인물 배치 후보를 잡기 좋습니다."
     },
     {
       "id": "BG-019",
-      "nameKo": "청계천 야경 1",
-      "city": "서울",
-      "district": "종로/중구",
-      "theme": "도심수변",
-      "mood": [
-        "시네마틱",
-        "야경"
-      ],
-      "compositeLevel": "medium",
-      "image": "assets/backgrounds/seoul/BG-019 청계천 야경 1.png"
+      "nameKo": "낙산사",
+      "city": "지역 미확인",
+      "region": "지역 미확인",
+      "theme": "사찰",
+      "image": "assets/backgrounds/places/nagsansa_005.jpg",
+      "groundY": 0.86,
+      "defaultScale": 0.56,
+      "suggestedX": 0.5,
+      "tone": "day",
+      "compositeLevel": "high",
+      "fitGrade": "A",
+      "fitLabel": "추천",
+      "fitReason": "사찰 관광지 배경으로 배치 안정성이 좋은 편입니다."
     },
     {
       "id": "BG-020",
-      "nameKo": "청계천 야경 2",
-      "city": "서울",
-      "district": "종로/중구",
-      "theme": "도심수변",
-      "mood": [
-        "로맨틱",
-        "산책"
-      ],
-      "compositeLevel": "medium",
-      "image": "assets/backgrounds/seoul/BG-020 청계천 야경 2.png"
+      "nameKo": "소호동동다리",
+      "city": "지역 미확인",
+      "region": "지역 미확인",
+      "theme": "수변다리",
+      "image": "assets/backgrounds/places/sohodongdongdali_010.jpg",
+      "groundY": 0.86,
+      "defaultScale": 0.56,
+      "suggestedX": 0.5,
+      "tone": "day",
+      "compositeLevel": "high",
+      "fitGrade": "A",
+      "fitLabel": "추천",
+      "fitReason": "다리와 보행 기준이 있어 인물 접지감을 만들기 좋습니다."
     },
     {
       "id": "BG-021",
-      "nameKo": "청계천 야경 3",
-      "city": "서울",
-      "district": "종로/중구",
-      "theme": "도심수변",
-      "mood": [
-        "감성",
-        "산책"
-      ],
-      "compositeLevel": "medium",
-      "image": "assets/backgrounds/seoul/BG-021 청계천 야경 3.png"
+      "nameKo": "순천 낙안읍성",
+      "city": "지역 미확인",
+      "region": "지역 미확인",
+      "theme": "읍성",
+      "image": "assets/backgrounds/places/suncheonnag-an-eubseong_009.jpg",
+      "groundY": 0.86,
+      "defaultScale": 0.56,
+      "suggestedX": 0.5,
+      "tone": "day",
+      "compositeLevel": "high",
+      "fitGrade": "A",
+      "fitLabel": "추천",
+      "fitReason": "읍성 거리형 배경이라 인물 합성이 자연스럽습니다."
     },
     {
       "id": "BG-022",
-      "nameKo": "낙동강 하구언 일몰",
-      "city": "부산",
-      "district": "사하권",
-      "theme": "바다·일몰",
-      "mood": [
-        "감성",
-        "웅장"
-      ],
+      "nameKo": "웨이브아트센터",
+      "city": "지역 미확인",
+      "region": "지역 미확인",
+      "theme": "문화공간",
+      "image": "assets/backgrounds/places/weibeuateusenteo_002.jpg",
+      "groundY": 0.86,
+      "defaultScale": 0.56,
+      "suggestedX": 0.5,
+      "tone": "day",
       "compositeLevel": "medium",
-      "image": "assets/backgrounds/busan/BG-022 낙동강 하구언 일몰.jpg"
-    },
-    {
-      "id": "BG-023",
-      "nameKo": "광안대교 야경 1",
-      "city": "부산",
-      "district": "수영/해운대",
-      "theme": "랜드마크",
-      "mood": [
-        "야경",
-        "시네마틱"
-      ],
-      "compositeLevel": "low",
-      "image": "assets/backgrounds/busan/BG-023 광안대교 야경 1.jpg"
-    },
-    {
-      "id": "BG-024",
-      "nameKo": "광안대교 수영강 방향 1",
-      "city": "부산",
-      "district": "수영/해운대",
-      "theme": "랜드마크",
-      "mood": [
-        "야경",
-        "화려함"
-      ],
-      "compositeLevel": "low",
-      "image": "assets/backgrounds/busan/BG-024 광안대교 수영강 방향 1.jpg"
-    },
-    {
-      "id": "BG-025",
-      "nameKo": "광안대교 수영강 방향 1",
-      "city": "부산",
-      "district": "수영/해운대",
-      "theme": "랜드마크",
-      "mood": [
-        "야경",
-        "화려함"
-      ],
-      "compositeLevel": "low",
-      "image": "assets/backgrounds/busan/BG-025 광안대교 수영강 방향 1.jpg"
-    },
-    {
-      "id": "BG-026",
-      "nameKo": "BIFF 거리",
-      "city": "부산",
-      "district": "중구",
-      "theme": "영화·거리",
-      "mood": [
-        "K-콘텐츠",
-        "로컬"
-      ],
-      "compositeLevel": "medium",
-      "image": "assets/backgrounds/busan/BG-026 BIFF 거리.jpg"
-    },
-    {
-      "id": "BG-027",
-      "nameKo": "광복로 패션거리",
-      "city": "부산",
-      "district": "중구",
-      "theme": "쇼핑거리",
-      "mood": [
-        "활기",
-        "도심"
-      ],
-      "compositeLevel": "medium",
-      "image": "assets/backgrounds/busan/BG-027 광복로 패션거리.jpg"
-    },
-    {
-      "id": "BG-028",
-      "nameKo": "신세계 센텀시티",
-      "city": "부산",
-      "district": "해운대",
-      "theme": "랜드마크·쇼핑",
-      "mood": [
-        "세련됨",
-        "도시"
-      ],
-      "compositeLevel": "medium",
-      "image": "assets/backgrounds/busan/BG-028 신세계 센텀시티.jpg"
-    },
-    {
-      "id": "BG-029",
-      "nameKo": "부산영화촬영 스튜디오",
-      "city": "부산",
-      "district": "기장/해운대권",
-      "theme": "K-콘텐츠",
-      "mood": [
-        "영화",
-        "콘텐츠"
-      ],
-      "compositeLevel": "low",
-      "image": "assets/backgrounds/busan/BG-029 부산영화촬영 스튜디오.jpg"
-    },
-    {
-      "id": "BG-030",
-      "nameKo": "요트경기장",
-      "city": "부산",
-      "district": "해운대",
-      "theme": "해양·마리나",
-      "mood": [
-        "청량",
-        "고급감"
-      ],
-      "compositeLevel": "high",
-      "image": "assets/backgrounds/busan/BG-030 요트경기장.jpg"
-    },
-    {
-      "id": "BG-031",
-      "nameKo": "자갈치시장",
-      "city": "부산",
-      "district": "중구",
-      "theme": "전통시장",
-      "mood": [
-        "로컬",
-        "활기"
-      ],
-      "compositeLevel": "medium",
-      "image": "assets/backgrounds/busan/BG-031 자갈치시장.jpg"
-    },
-    {
-      "id": "BG-032",
-      "nameKo": "해운대해수욕장",
-      "city": "부산",
-      "district": "해운대",
-      "theme": "바다·해변",
-      "mood": [
-        "청량",
-        "관광"
-      ],
-      "compositeLevel": "high",
-      "image": "assets/backgrounds/busan/BG-032 해운대해수욕장.jpg"
+      "fitGrade": "B",
+      "fitLabel": "주의",
+      "fitReason": "현대 건축 배경은 원근과 조명 차이를 확인하며 조정하는 편이 좋습니다."
     }
   ]
 }
